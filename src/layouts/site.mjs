@@ -9,14 +9,16 @@ const links = [
 ];
 const navigation = () => links.map(([label, href]) => `<a href="${href}">${escapeHtml(label)}</a>`).join('');
 
-export function layout({ title, description, content }) {
+export function layout({ title, description, path = "/", content }) {
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#000054">
+  <meta name="theme-color" content="#09092b">
+  <link rel="canonical" href="${b.domain}${path}">
+  <meta property="og:url" content="${b.domain}${path}">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta property="og:type" content="website">
@@ -25,6 +27,7 @@ export function layout({ title, description, content }) {
   <link rel="icon" type="image/webp" href="assets/images/logo.webp">
   <link rel="preload" href="assets/fonts/manrope-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/styles/site.css">
+  <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:b.name,legalName:b.legalName,url:b.domain,telephone:b.phone,email:b.email,areaServed:["Southwest Ohio","Northern Kentucky","Southeastern Indiana","Greater Cincinnati"]}).replace(/</g,"\\u003c")}</script>
   <script src="assets/scripts/coverage-data.js" defer></script>
   <script src="assets/scripts/site.js" defer></script>
 </head>
@@ -32,18 +35,18 @@ export function layout({ title, description, content }) {
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="utility">
       <div class="container utility-inner">
-        <span class="availability"><span class="status-dot" aria-hidden="true"></span> 24/7 emergency response</span>
-        <a class="emergency-link" href="tel:${b.phone}">Emergency call <span>${b.phoneDisplay}</span></a>
+        <span class="availability"><span class="status-dot" aria-hidden="true"></span> Available 24/7/365</span>
+        <a class="emergency-link" href="tel:${b.phone}">Immediate emergency? <span>${b.phoneDisplay}</span></a>
       </div>
   </div>
   <header class="site-header">
     <div class="container nav-shell">
       <a class="brand" href="./" aria-label="4 Dry Out home"><img src="assets/images/logo.webp" width="520" height="183" alt="4 Dry Out — Emergency Property Damage Experts"></a>
       <nav class="desktop-nav" aria-label="Main navigation">${navigation()}</nav>
-      <a href="#contact" class="button button-orange nav-cta">Get help</a>
+      <a href="#request" class="button button-orange nav-cta">Request help</a>
       <details class="mobile-nav">
         <summary aria-label="Main menu"><span class="menu-bars" aria-hidden="true"></span><span>Menu</span></summary>
-        <nav aria-label="Mobile navigation">${navigation()}<a href="#contact" class="button button-orange">Get help</a></nav>
+        <nav aria-label="Mobile navigation">${navigation()}<a href="#contact" class="button button-orange">Request help</a></nav>
       </details>
     </div>
   </header>
@@ -56,7 +59,7 @@ export function layout({ title, description, content }) {
       <div><h2>Explore</h2><nav aria-label="Footer navigation">${navigation()}<a href="#coverage">Check service area</a></nav></div>
       <div><h2>Connect</h2><a href="mailto:${b.email}">${b.email}</a><a href="sms:${b.phone}">Send a text</a><a href="tel:${b.phone}">Emergency: ${b.phoneDisplay}</a></div>
     </div>
-    <div class="container footer-bottom"><span>© ${new Date().getUTCFullYear()} ${b.legalName}</span><span>Development preview · No messages are sent by the demo form.</span></div>
+    <div class="container footer-bottom"><span>© ${new Date().getUTCFullYear()} ${b.legalName}</span><span>Design preview · Contact form not connected.</span></div>
   </footer>
 </body>
 </html>`;

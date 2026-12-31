@@ -45,3 +45,28 @@ test('no third-party scripts, contact channels correct',()=>{
 test('all visible input controls have labels',()=>{
  for(const [,id] of html.matchAll(/<(?:input|select|textarea)\b[^>]*\bid="([^"]+)"/g)) assert.ok(html.includes('for="'+id+'"'),id);
 });
+
+test('preview SEO metadata contains verified business facts and canonical URL',()=>{
+  assert.match(html, /rel="canonical" href="https:\/\/4dryout\.com\/"/);
+  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  assert.equal(schema.name,'4 Dry Out');
+  assert.equal(schema.email,'info@4dryout.com');
+  assert.equal(schema.address,undefined);
+  assert.equal(schema.aggregateRating,undefined);
+});
+
+test('key color combinations exceed WCAG AA text contrast',()=>{
+  const lum=hex=>{
+    const rgb=hex.match(/\w\w/g).map(s=>parseInt(s,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+    return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;
+  };
+  for(const [fg,bg] of [['ffffff','b74220'],['ffffff','000054'],['d0d1df','09092b'],['50566a','f7f7f4'],['ff9b79','09092b'],['d0d1df','10106a'],['50566a','ffffff'],['b74220','f7f7f4']]){
+    const l=[lum(fg),lum(bg)].sort((a,b)=>b-a);
+    assert.ok((l[0]+.05)/(l[1]+.05)>=4.5,fg+' / '+bg);
+  }
+});
+test('CSS includes mobile-first responsive breakpoints and accessibility safeguards',async()=>{
+  const css=await read('src/assets/styles/site.css');
+  for(const token of ['min-width:560px','min-width:780px','min-width:1024px','prefers-reduced-motion:reduce',':focus-visible','min-height:48px','[hidden]']) assert.ok(css.includes(token),token);
+  assert.doesNotMatch(css,/@import|url\(["']?https?:/);
+});

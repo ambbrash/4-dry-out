@@ -1,34 +1,27 @@
-# Sprint 2 handoff and QA
+# Homepage design review — industrial premium direction
 
-## Completed
-- Responsive homepage, shared layout, design tokens and contact components; main navigation uses valid homepage anchors until dedicated pages exist.
-- Homepage coverage checker (136 ZIPs: 113 usual, 23 extended; unknown ZIPs invite contact). Only classifications committed, not worksheet URLs or travel estimates.
-- Original transparent logo retained; bold contemporary typography, original electric-blue / deep navy / crisp white color direction with restrained roof-orange accents, locally hosted fonts. Five explicitly labeled photo placeholders for owner imagery.
-- Service selection and coverage ZIP carry through to the demo request form; preferred reply toggles corresponding required field.
-- Form and chat explicitly preview-only; no real customer information is transmitted. Email, text and urgent call are direct links.
-- Build includes noindex, robots disallow and no runtime dependencies.
+## Design system
+- Mobile-first layout: single column at the base, expanded form/trust grids from 560px, split layouts from 780px, desktop navigation from 1024px.
+- Deep navy and near-black blue, paper-toned sections, logo-orange accents, darker orange (#b74220) for accessible white-text calls to action.
+- Self-hosted Manrope headings and Work Sans body; generous fluid section spacing; bounded layout; consistent button/focus/hover states.
+- Hero explains the core offer and separates professional mitigation from DIY rental. Written contact is primary; emergency calls remain clearly labeled.
+- Service rows replace repetitive cards. The rental section explains the separate customer-managed drying arrangement. The ZIP checker uses existing approved data and does not collect or send ZIP information.
+- Existing drying equipment photo and flood reference photo are illustrative, not verified project photography. Replace with licensed/original documented photography before launch. The logo is untouched.
+- IICRC claim is held pending credential verification; no invented claims, reviews or guarantees.
 
-## Evidence
-- Node built-in tests: 11 passing, covering static assets/anchors, preview safeguards, labels, contact links, ZIP data, and interaction event handlers (minimal DOM harness, NOT a browser).
-- Main text contrast checked numerically for the revised palette; full WCAG audit pending.
-- Estimated raw first-load bytes using one responsive hero image plus all three font files and source assets: approximately 256 KB desktop / 164 KB mobile, before compression. Not a measured Lighthouse score or actual network waterfall.
-- Browser validation attempted; local Chromium executable was unavailable and cloud browser could not reach local server. Visual inspection, native validation, keyboard/screen-reader testing, and Lighthouse remain pending.
+## SEO and launch
+Homepage canonical/metadata and verified organization schema are centralized. Development output remains blocked from indexing and has no submission endpoint. Page URLs must be checked against historic site URLs before committing to paths/redirects. Keyword mapping for launch:
+- Home: water damage restoration Greater Cincinnati; emergency water damage mitigation.
+- Services: water damage mitigation services; link the three service pages.
+- Water extraction: emergency water removal, water extraction Greater Cincinnati.
+- Structural drying: structural drying services, water damage drying.
+- Disinfection: professional disinfection service (confirm scope before writing).
+- Equipment rental: drying equipment rental, water damage equipment rental.
+- About: independent/local business identity and pricing.
+- Contact: service request, service-area coverage.
+- Geographic copy presents actual Southeastern Indiana base, naturally covers Greater Cincinnati, Southwest Ohio, Northern Kentucky and Southeastern Indiana; no fictitious city offices.
 
-## Before launch
-- Owner review on desktop and mobile; test 320, 375, 390, 430, 768, 1024 and 1440.
-- Verify IICRC credential status, photo usage rights, and disinfection scope. Existing flood photo is illustrative.
-- Build full page set and stable routing; actual Formspree and chat account settings + real test message delivery; privacy policy.
-- Add canonical, sitemap, schema, real location metadata, legacy redirects, HTTPS/security headers only during approved production phase.
-- Keep main unchanged and do not deploy to Hostinger until explicit approval.
+After design approval: create dedicated pages, verify all claims and historic URLs, configure redirects, create indexable sitemap and robots policy only for production, confirm HTTPS and launch headers, configure actual Formspree endpoint and spam protection, verify chat provider and handling, then test all contact paths. No live deployment authorized.
 
-## Revision 2
-Original logo blue restored as primary accent. Removed decorative arrows, replaced heavy service cards with open image-led layout, increased banner and section padding. Added five placeholder image slots until genuine job/equipment/team photography is available.
-
-## Revision 3
-Barlow Condensed/Inter default, alternate Manrope/Inter and Jost/Work Sans review-only choices. Stronger colored sections and a single streamlined form with alternate communication sidebar. 11 automated tests pass; live browser validation remains pending.
-
-## Revision 4
-Darker logo-blue navigation/footer, native CSS sticky translucent header (utility strip scrolls away), inverse button hovers and restrained orange urgent hover, subtle interaction states. Manrope/Work Sans provisional default, Jost, Poppins and Work Sans heading comparisons in offline review only. Visual browser validation remains pending.
-
-## Revision 5
-Brand navy #000054, dominant logo-orange pixel #D65A2D for accents, accessible darker orange #C34F26 with white normal-size button text (4.70:1), exact navy with white (18.62:1). Dark hero and dominant dark page sections, light service section and form panels, button-styled action links; response clarification moved to coverage section. Browser visual validation remains pending.
+## Verification
+Run `node --test tests/*.test.mjs` from the repository root; then `node tools/review.mjs` for standalone design review. Tests cover build, anchors, asset references, metadata/schema, key contrast pairs, form/coverage interaction and responsive CSS requirements. Actual browser visual inspection, keyboard accessibility, full contrast audit and Lighthouse/Core Web Vitals measurement are still required. No browser executable was available in this environment; responsive breakpoints are implemented but not visually verified. Performance and WCAG compliance are targets, not verified scores.
