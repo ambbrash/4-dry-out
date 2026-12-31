@@ -71,13 +71,15 @@ test('CSS includes mobile-first responsive breakpoints and accessibility safegua
   assert.doesNotMatch(css,/@import|url\(["']?https?:/);
 });
 
-test('review refinements keep three services, accessible territory graphic and honest testimonial placeholders',()=>{
+test('review refinements keep three services, accessible territory graphic and approved testimonial content',()=>{
   assert.equal((html.match(/class="service-card"/g)||[]).length,3);
   assert.match(html,/class="territory-map" role="group" aria-label="Interactive schematic/);
   for(const city of ['Aurora','Lawrenceburg','Harrison','Fairfield','Cincinnati','Florence','Union']) assert.ok(html.includes(city));
   assert.match(html,/not to scale or a coverage boundary/);
-  assert.match(html,/Verified customer quote and attribution to be added before launch/);
-  assert.match(html,/Read reviews on Google/);
+  for(const name of ["Jeniffer Smith","Pamela Duncan","Steve Tailor"]) assert.ok(html.includes(name));
+  assert.equal((html.match(/aria-label="Rated 5 out of 5"/g)||[]).length,3);
+  assert.match(html,/Rate us on Google/);
+  assert.match(html,/Find us on Yelp/);
 });
 
 test('map offers seven selectable communities and every example ZIP exists in the approved data',async()=>{

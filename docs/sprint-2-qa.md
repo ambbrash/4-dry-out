@@ -37,3 +37,8 @@ Run `node --test tests/*.test.mjs` from the repository root; then `node tools/re
 - Seven keyboard-operable community markers expose representative ZIP examples from the owner-provided territory data, with usual/extended classification taken from the same local lookup. A chosen ZIP can be checked using the existing form. No third-party maps, tracking, coordinates or private travel estimates.
 - The map is explicitly a schematic, not a navigational map, route planner or citywide coverage boundary. Unlisted ZIPs continue to receive manual confirmation.
 - Service cards have distinct action labels; emergency box uses a soft warm tint and navy CTA. Google reviews retain the prior owner-supplied link; sample testimonials remain unfilled until genuine quotes/names are supplied. Link verification and browser layout checks remain launch tasks.
+
+## Owner-supplied testimonials
+- Three owner-provided quotes, names, locations and individual five-star ratings reproduced verbatim. No aggregate rating claims, stock customer portraits or review schema.
+- Google review button uses the prior owner-provided URL. Yelp button is explicitly a business search link pending the exact profile URL; not a request for Yelp reviews.
+- Confirm authenticity, consent, review links and production browser layout before launch.

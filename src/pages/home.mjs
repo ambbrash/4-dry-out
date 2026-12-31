@@ -1,6 +1,7 @@
 import { business as b } from '../data/business.mjs';
 import { pages } from '../data/pages.mjs';
 import { mapCities } from '../data/map-cities.mjs';
+import { testimonials } from '../data/testimonials.mjs';
 import { layout, escapeHtml } from '../layouts/site.mjs';
 
 const services = [
@@ -103,10 +104,19 @@ export function home() {
   </div>
 </section>
 <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
-  <div class="container testimonials-grid">
-    <div class="testimonials-intro"><p class="eyebrow">Customer experiences</p><h2 id="testimonials-title">What our customers say.</h2><p>See feedback from customers who have worked with 4 Dry Out.</p><a class="button button-navy" href="https://share.google/N0aZ0VvMJr8zo7j50" target="_blank" rel="noopener noreferrer">Read reviews on Google</a></div>
-    <div class="testimonial-slots" aria-label="Testimonials pending approval">
-      <article class="testimonial-placeholder"><span class="quote-mark" aria-hidden="true">“</span><div><h3>Customer experiences</h3><p>Verified customer quote and attribution to be added before launch.</p><p>In the meantime, use the Google reviews link to see customer feedback directly.</p></div></article>
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">Customer experiences</p><h2 id="testimonials-title">What our customers say.</h2></div><p>Feedback from homeowners who have worked with 4 Dry Out.</p></div>
+    <div class="testimonial-grid">
+      ${testimonials.map(t=>`<article class="testimonial-card">
+        <div class="review-stars" role="img" aria-label="Rated ${t.stars} out of 5">${'★'.repeat(t.stars)}</div>
+        <blockquote><p>“${escapeHtml(t.quote)}”</p></blockquote>
+        <div class="review-person"><span class="review-initials" aria-hidden="true">${escapeHtml(t.name.split(' ').map(n=>n[0]).join(''))}</span><div><strong>${escapeHtml(t.name)}</strong><span>${escapeHtml(t.city)}</span></div></div>
+      </article>`).join('')}
+    </div>
+    <div class="review-platforms">
+      <div class="review-platform-intro"><h3>We value your feedback.</h3><p>Share your experience or read more reviews.</p></div>
+      <a class="review-platform" href="https://share.google/N0aZ0VvMJr8zo7j50" target="_blank" rel="noopener noreferrer"><span class="platform-mark platform-google" aria-hidden="true">G</span><span><strong>Rate us on Google</strong><small>Share your experience</small></span></a>
+      <a class="review-platform" href="https://www.yelp.com/search?find_desc=4+Dry+Out&amp;find_loc=Rising+Sun%2C+IN" target="_blank" rel="noopener noreferrer"><span class="platform-mark platform-yelp" aria-hidden="true">Yelp</span><span><strong>Find us on Yelp</strong><small>Search for our listing</small></span></a>
     </div>
   </div>
 </section>
