@@ -73,9 +73,18 @@ test('CSS includes mobile-first responsive breakpoints and accessibility safegua
 
 test('review refinements keep three services, accessible territory graphic and honest testimonial placeholders',()=>{
   assert.equal((html.match(/class="service-card"/g)||[]).length,3);
-  assert.match(html,/class="territory-map" role="img" aria-label="Schematic regional map/);
+  assert.match(html,/class="territory-map" role="group" aria-label="Interactive schematic/);
   for(const city of ['Aurora','Lawrenceburg','Harrison','Fairfield','Cincinnati','Florence','Union']) assert.ok(html.includes(city));
   assert.match(html,/not to scale or a coverage boundary/);
   assert.match(html,/Verified customer quote and attribution to be added before launch/);
-  assert.match(html,/Read Google reviews/);
+  assert.match(html,/Read reviews on Google/);
+});
+
+test('map offers seven selectable communities and every example ZIP exists in the approved data',async()=>{
+  const coverage=JSON.parse(await read('src/data/coverage.json'));
+  const markers=[...html.matchAll(/data-map-city="([^"]+)" data-map-zips="([^"]+)"/g)];
+  assert.equal(markers.length,7);
+  for(const [,city,zips] of markers) for(const zip of zips.split(',')) assert.ok(Object.hasOwn(coverage,zip),city+' '+zip);
+  assert.match(html,/id="map-check"/);
+  for(const label of ['Get water removal','Request drying','Request disinfection']) assert.ok(html.includes(label));
 });

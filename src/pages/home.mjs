@@ -1,18 +1,19 @@
 import { business as b } from '../data/business.mjs';
 import { pages } from '../data/pages.mjs';
+import { mapCities } from '../data/map-cities.mjs';
 import { layout, escapeHtml } from '../layouts/site.mjs';
 
 const services = [
-  { id: 'extraction', title: 'Water extraction', description: 'Remove standing water from your property so the drying process can begin.', detail: 'Leaks, flooding and unwanted water', icon: 'water' },
-  { id: 'drying', title: 'Structural drying', description: 'Address moisture left behind in affected building materials after water removal.', detail: 'Professional drying of affected materials', icon: 'air' },
-  { id: 'disinfection', title: 'Disinfection', description: 'Request disinfection alongside water damage mitigation or as a standalone service.', detail: 'Standalone or coordinated with drying', icon: 'clean' },
+  { id: 'extraction', title: 'Water extraction', description: 'Remove standing water from your property so the drying process can begin.', detail: 'Leaks, flooding and unwanted water', icon: 'water', action: 'Get water removal' },
+  { id: 'drying', title: 'Structural drying', description: 'Address moisture left behind in affected building materials after water removal.', detail: 'Professional drying of affected materials', icon: 'air', action: 'Request drying' },
+  { id: 'disinfection', title: 'Disinfection', description: 'Request disinfection alongside water damage mitigation or as a standalone service.', detail: 'Standalone or coordinated with drying', icon: 'clean', action: 'Request disinfection' },
 ];
 
 // Simple CSS marks are purely decorative; service names are always text.
 const serviceMarkup = services.map(s => `<article class="service-card" id="${s.id}">
   <span class="service-mark mark-${s.icon}" aria-hidden="true"></span>
   <div class="service-info"><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.description)}</p></div>
-  <div class="service-action"><a class="button button-outline" href="#request" data-service="${escapeHtml(s.title)}">Request service<span class="sr-only">: ${escapeHtml(s.title)}</span></a></div>
+  <div class="service-action"><a class="button button-outline" href="#request" data-service="${escapeHtml(s.title)}">${escapeHtml(s.action)}</a></div>
 </article>`).join('');
 
 export function home() {
@@ -74,12 +75,20 @@ export function home() {
   <div class="container coverage-grid">
     <div><p class="eyebrow">Service area</p><h2 id="coverage-title">Do we serve<br>your area?</h2><p>Greater Cincinnati, Southwest Ohio, Northern Kentucky and Southeastern Indiana. Enter your property ZIP code to check our usual service area.</p><p class="response-note">We aim to respond within an hour, often much sooner. Arrival depends on location and availability.</p></div>
     <figure class="territory-figure">
-      <div class="territory-map" role="img" aria-label="Schematic regional map showing selected communities from our coverage data: Aurora and Lawrenceburg in Indiana; Harrison, Fairfield and Cincinnati in Ohio; Florence and Union in Kentucky. Not a geographic coverage boundary.">
+      <div class="territory-map" role="group" aria-label="Interactive schematic of selected Tri-State communities">
         <div class="map-region map-region-in" aria-hidden="true"></div><div class="map-region map-region-oh" aria-hidden="true"></div><div class="map-region map-region-ky" aria-hidden="true"></div>
         <span class="map-state state-in" aria-hidden="true">IN</span><span class="map-state state-oh" aria-hidden="true">OH</span><span class="map-state state-ky" aria-hidden="true">KY</span>
-        <span class="map-city city-aurora" aria-hidden="true">Aurora</span><span class="map-city city-lawrenceburg" aria-hidden="true">Lawrenceburg</span><span class="map-city city-harrison" aria-hidden="true">Harrison</span><span class="map-city city-fairfield" aria-hidden="true">Fairfield</span><span class="map-city city-cincinnati" aria-hidden="true">Cincinnati</span><span class="map-city city-florence" aria-hidden="true">Florence</span><span class="map-city city-union" aria-hidden="true">Union</span>
+        ${mapCities.map(c=>`<button type="button" class="map-city city-${c.id}" data-map-city="${escapeHtml(c.city)}" data-map-zips="${c.zips.join(',')}" aria-label="${escapeHtml(c.city)}" aria-pressed="false" disabled>${escapeHtml(c.city.split(',')[0])}</button>`).join('')}
       </div>
-      <figcaption><span class="map-legend"><span></span> Selected Tri-State communities</span><span>Regional schematic · not to scale or a coverage boundary</span></figcaption>
+      <div class="map-explorer">
+        <strong id="map-selection" role="status" aria-live="polite">Select a community on the map</strong>
+        <p id="map-description">Choose a marker above to see example ZIP codes and check your coverage.</p>
+        <div class="map-lookup" id="map-lookup" hidden>
+          <label for="map-zip">Example ZIP code</label>
+          <div class="map-lookup-fields"><select id="map-zip" aria-describedby="map-description"></select><button class="button button-orange" type="button" id="map-check">Check ZIP</button></div>
+        </div>
+      </div>
+      <figcaption><span class="map-legend"><span></span> Selectable Tri-State communities</span><span>Regional schematic · not to scale or a coverage boundary. ZIP lookup confirms provisional coverage, not guaranteed availability.</span></figcaption>
     </figure>
     <div class="coverage-panel">
       <form id="coverage-form">
@@ -95,10 +104,9 @@ export function home() {
 </section>
 <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
   <div class="container testimonials-grid">
-    <div class="testimonials-intro"><p class="eyebrow">Customer experiences</p><h2 id="testimonials-title">What our customers say.</h2><p>See feedback from customers who have worked with 4 Dry Out.</p><a class="button button-outline" href="https://share.google/N0aZ0VvMJr8zo7j50">Read Google reviews</a></div>
+    <div class="testimonials-intro"><p class="eyebrow">Customer experiences</p><h2 id="testimonials-title">What our customers say.</h2><p>See feedback from customers who have worked with 4 Dry Out.</p><a class="button button-navy" href="https://share.google/N0aZ0VvMJr8zo7j50" target="_blank" rel="noopener noreferrer">Read reviews on Google</a></div>
     <div class="testimonial-slots" aria-label="Testimonials pending approval">
-      <article class="testimonial-placeholder"><span class="quote-mark" aria-hidden="true">“</span><div><h3>Customer testimonial</h3><p>Verified customer quote and attribution to be added before launch.</p></div></article>
-      <article class="testimonial-placeholder"><span class="quote-mark" aria-hidden="true">“</span><div><h3>Customer testimonial</h3><p>Verified customer quote and attribution to be added before launch.</p></div></article>
+      <article class="testimonial-placeholder"><span class="quote-mark" aria-hidden="true">“</span><div><h3>Customer experiences</h3><p>Verified customer quote and attribution to be added before launch.</p><p>In the meantime, use the Google reviews link to see customer feedback directly.</p></div></article>
     </div>
   </div>
 </section>
@@ -127,7 +135,7 @@ export function home() {
           <a href="mailto:${b.email}" class="contact-method"><strong>Email us</strong><span>${b.email}</span></a>
           <div class="contact-method unavailable"><strong>Live chat</strong><span>Pending setup</span></div>
         </div>
-        <div class="urgent-box"><p class="eyebrow">Immediate emergency?</p><p>Call for urgent water damage assistance.</p><a class="button button-orange" href="tel:${b.phone}">Call ${b.phoneDisplay}</a></div>
+        <div class="urgent-box"><p class="eyebrow">Immediate emergency?</p><p>Call for urgent water damage assistance.</p><a class="button button-navy" href="tel:${b.phone}">Call ${b.phoneDisplay}</a></div>
       </aside>
     </div>
   </div>

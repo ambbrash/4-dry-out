@@ -32,3 +32,8 @@ Run `node --test tests/*.test.mjs` from the repository root; then `node tools/re
 - Added an illustrative, self-contained CSS territory schematic using selected communities in the approved territory records; it is not a drive-time boundary. ZIP checker remains the authoritative provisional lookup.
 - Added a review link retained from the prior owner draft and a clearly labeled testimonial layout awaiting authentic, approved quotes. Never invent reviews or ratings.
 - Added navy request-form panel and orange submission treatment; no functional contact changes. Review link still requires launch verification.
+
+## Interactive map refinement
+- Seven keyboard-operable community markers expose representative ZIP examples from the owner-provided territory data, with usual/extended classification taken from the same local lookup. A chosen ZIP can be checked using the existing form. No third-party maps, tracking, coordinates or private travel estimates.
+- The map is explicitly a schematic, not a navigational map, route planner or citywide coverage boundary. Unlisted ZIPs continue to receive manual confirmation.
+- Service cards have distinct action labels; emergency box uses a soft warm tint and navy CTA. Google reviews retain the prior owner-supplied link; sample testimonials remain unfilled until genuine quotes/names are supplied. Link verification and browser layout checks remain launch tasks.
