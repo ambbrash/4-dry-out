@@ -26,3 +26,6 @@ Original logo blue restored as primary accent. Removed decorative arrows, replac
 
 ## Revision 3
 Barlow Condensed/Inter default, alternate Manrope/Inter and Jost/Work Sans review-only choices. Stronger colored sections and a single streamlined form with alternate communication sidebar. 11 automated tests pass; live browser validation remains pending.
+
+## Revision 4
+Darker logo-blue navigation/footer, native CSS sticky translucent header (utility strip scrolls away), inverse button hovers and restrained orange urgent hover, subtle interaction states. Manrope/Work Sans provisional default, Jost, Poppins and Work Sans heading comparisons in offline review only. Visual browser validation remains pending.

@@ -21,7 +21,7 @@ Open http://localhost:8000. The generated dist/ is not committed. Preview only: 
 - src/assets/styles/site.css — tokens, components, responsive styles, focus/reduced motion.
 - src/assets/scripts/site.js — local ZIP lookup, service preselection, menu and form preview.
 - src/assets/images/ — original transparent logo from owner draft and existing illustrative flood image, optimized WebP variants.
-- src/assets/fonts/ — self-hosted licensed Barlow Condensed/Inter WOFF subsets, licenses included.
+- src/assets/fonts/ — self-hosted licensed Manrope/Work Sans WOFF subsets, licenses included.
 - tests/ — dependency-free static build tests; see docs/ for browser QA and launch requirements.
 
 ## Sprint 3

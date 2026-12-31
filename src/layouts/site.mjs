@@ -16,27 +16,27 @@ export function layout({ title, description, content }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#101636">
+  <meta name="theme-color" content="#080853">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <link rel="icon" type="image/webp" href="assets/images/logo.webp">
-  <link rel="preload" href="assets/fonts/barlow-condensed-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/styles/site.css">
   <script src="assets/scripts/coverage-data.js" defer></script>
   <script src="assets/scripts/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="utility">
+  <div class="utility">
       <div class="container utility-inner">
         <span class="availability"><span class="status-dot" aria-hidden="true"></span> 24/7 emergency response</span>
         <a class="emergency-link" href="tel:${b.phone}">Emergency call <span>${b.phoneDisplay}</span></a>
       </div>
-    </div>
+  </div>
+  <header class="site-header">
     <div class="container nav-shell">
       <a class="brand" href="./" aria-label="4 Dry Out home"><img src="assets/images/logo.webp" width="520" height="183" alt="4 Dry Out — Emergency Property Damage Experts"></a>
       <nav class="desktop-nav" aria-label="Main navigation">${navigation()}</nav>
