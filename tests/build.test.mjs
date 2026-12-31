@@ -70,3 +70,12 @@ test('CSS includes mobile-first responsive breakpoints and accessibility safegua
   for(const token of ['min-width:560px','min-width:780px','min-width:1024px','prefers-reduced-motion:reduce',':focus-visible','min-height:48px','[hidden]']) assert.ok(css.includes(token),token);
   assert.doesNotMatch(css,/@import|url\(["']?https?:/);
 });
+
+test('review refinements keep three services, accessible territory graphic and honest testimonial placeholders',()=>{
+  assert.equal((html.match(/class="service-card"/g)||[]).length,3);
+  assert.match(html,/class="territory-map" role="img" aria-label="Schematic regional map/);
+  for(const city of ['Aurora','Lawrenceburg','Harrison','Fairfield','Cincinnati','Florence','Union']) assert.ok(html.includes(city));
+  assert.match(html,/not to scale or a coverage boundary/);
+  assert.match(html,/Verified customer quote and attribution to be added before launch/);
+  assert.match(html,/Read Google reviews/);
+});

@@ -9,7 +9,7 @@ const services = [
 ];
 
 // Simple CSS marks are purely decorative; service names are always text.
-const serviceMarkup = services.map(s => `<article class="service-row" id="${s.id}">
+const serviceMarkup = services.map(s => `<article class="service-card" id="${s.id}">
   <span class="service-mark mark-${s.icon}" aria-hidden="true"></span>
   <div class="service-info"><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.description)}</p></div>
   <div class="service-action"><a class="button button-outline" href="#request" data-service="${escapeHtml(s.title)}">Request service<span class="sr-only">: ${escapeHtml(s.title)}</span></a></div>
@@ -45,8 +45,8 @@ export function home() {
 </section>
 <section class="section services-section" id="services" aria-labelledby="services-title">
   <div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Professional services</p><h2 id="services-title">We don’t try<br>to do it all.</h2></div><p>We focus on water damage mitigation and disinfection. One company. One coordinated response.</p></div>
-    <div class="service-list">${serviceMarkup}</div>
+    <div class="section-heading"><div><p class="eyebrow">Professional services</p><h2 id="services-title">We don’t try to do it all.</h2></div><p>We focus on water damage mitigation and disinfection. One company. One coordinated response.</p></div>
+    <div class="service-grid">${serviceMarkup}</div>
     <div class="service-bottom"><p>Not sure what you need? Tell us what happened and we’ll help determine the next step.</p><a href="#request" class="button button-navy" data-service="Not sure">Request an assessment</a></div>
   </div>
 </section>
@@ -73,6 +73,14 @@ export function home() {
 <section class="section coverage-section" id="coverage" aria-labelledby="coverage-title">
   <div class="container coverage-grid">
     <div><p class="eyebrow">Service area</p><h2 id="coverage-title">Do we serve<br>your area?</h2><p>Greater Cincinnati, Southwest Ohio, Northern Kentucky and Southeastern Indiana. Enter your property ZIP code to check our usual service area.</p><p class="response-note">We aim to respond within an hour, often much sooner. Arrival depends on location and availability.</p></div>
+    <figure class="territory-figure">
+      <div class="territory-map" role="img" aria-label="Schematic regional map showing selected communities from our coverage data: Aurora and Lawrenceburg in Indiana; Harrison, Fairfield and Cincinnati in Ohio; Florence and Union in Kentucky. Not a geographic coverage boundary.">
+        <div class="map-region map-region-in" aria-hidden="true"></div><div class="map-region map-region-oh" aria-hidden="true"></div><div class="map-region map-region-ky" aria-hidden="true"></div>
+        <span class="map-state state-in" aria-hidden="true">IN</span><span class="map-state state-oh" aria-hidden="true">OH</span><span class="map-state state-ky" aria-hidden="true">KY</span>
+        <span class="map-city city-aurora" aria-hidden="true">Aurora</span><span class="map-city city-lawrenceburg" aria-hidden="true">Lawrenceburg</span><span class="map-city city-harrison" aria-hidden="true">Harrison</span><span class="map-city city-fairfield" aria-hidden="true">Fairfield</span><span class="map-city city-cincinnati" aria-hidden="true">Cincinnati</span><span class="map-city city-florence" aria-hidden="true">Florence</span><span class="map-city city-union" aria-hidden="true">Union</span>
+      </div>
+      <figcaption><span class="map-legend"><span></span> Selected Tri-State communities</span><span>Regional schematic · not to scale or a coverage boundary</span></figcaption>
+    </figure>
     <div class="coverage-panel">
       <form id="coverage-form">
         <label for="coverage-zip">Property ZIP code</label>
@@ -82,6 +90,15 @@ export function home() {
       <div class="coverage-result" id="coverage-result" role="status" aria-live="polite"></div>
       <a id="coverage-contact" class="button button-light-outline" href="#request" hidden>Request help for this ZIP</a>
       <noscript><p>Contact us with your ZIP code to confirm availability.</p><a href="#contact" class="button button-light-outline">Contact options</a></noscript>
+    </div>
+  </div>
+</section>
+<section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+  <div class="container testimonials-grid">
+    <div class="testimonials-intro"><p class="eyebrow">Customer experiences</p><h2 id="testimonials-title">What our customers say.</h2><p>See feedback from customers who have worked with 4 Dry Out.</p><a class="button button-outline" href="https://share.google/N0aZ0VvMJr8zo7j50">Read Google reviews</a></div>
+    <div class="testimonial-slots" aria-label="Testimonials pending approval">
+      <article class="testimonial-placeholder"><span class="quote-mark" aria-hidden="true">“</span><div><h3>Customer testimonial</h3><p>Verified customer quote and attribution to be added before launch.</p></div></article>
+      <article class="testimonial-placeholder"><span class="quote-mark" aria-hidden="true">“</span><div><h3>Customer testimonial</h3><p>Verified customer quote and attribution to be added before launch.</p></div></article>
     </div>
   </div>
 </section>
@@ -99,7 +116,7 @@ export function home() {
           <div class="field" id="email-field"><label for="request-email">Email address</label><input id="request-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
           <div class="field" id="phone-field" hidden><label for="request-phone">Phone number</label><input id="request-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" disabled></div>
           <div class="field full"><label for="request-details">Tell us what happened <span>(optional)</span></label><textarea id="request-details" name="details" rows="3" maxlength="1000" placeholder="Briefly describe the damage or rental needs"></textarea></div>
-          <div class="full request-submit"><button class="button button-navy" type="submit" disabled>Preview request</button><p class="preview-note">Development preview only. Use fictional information; no message is sent.</p><p id="request-status" class="form-status" role="status" aria-live="polite"></p></div>
+          <div class="full request-submit"><button class="button button-orange" type="submit" disabled>Preview request</button><p class="preview-note">Development preview only. Use fictional information; no message is sent.</p><p id="request-status" class="form-status" role="status" aria-live="polite"></p></div>
           <noscript><p>Use the direct contact options to get in touch.</p></noscript>
         </form>
       </div>

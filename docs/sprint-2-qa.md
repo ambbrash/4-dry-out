@@ -25,3 +25,10 @@ After design approval: create dedicated pages, verify all claims and historic UR
 
 ## Verification
 Run `node --test tests/*.test.mjs` from the repository root; then `node tools/review.mjs` for standalone design review. Tests cover build, anchors, asset references, metadata/schema, key contrast pairs, form/coverage interaction and responsive CSS requirements. Actual browser visual inspection, keyboard accessibility, full contrast audit and Lighthouse/Core Web Vitals measurement are still required. No browser executable was available in this environment; responsive breakpoints are implemented but not visually verified. Performance and WCAG compliance are targets, not verified scores.
+
+## Design review refinements
+- Increased header breathing room and reduced logo width; hero emergency link uses subtle orange hover.
+- Swapped service rows for three responsive cards with distinct disinfection accent and roomy tap targets.
+- Added an illustrative, self-contained CSS territory schematic using selected communities in the approved territory records; it is not a drive-time boundary. ZIP checker remains the authoritative provisional lookup.
+- Added a review link retained from the prior owner draft and a clearly labeled testimonial layout awaiting authentic, approved quotes. Never invent reviews or ratings.
+- Added navy request-form panel and orange submission treatment; no functional contact changes. Review link still requires launch verification.
