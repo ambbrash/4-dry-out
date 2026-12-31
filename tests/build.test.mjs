@@ -71,23 +71,22 @@ test('CSS includes mobile-first responsive breakpoints and accessibility safegua
   assert.doesNotMatch(css,/@import|url\(["']?https?:/);
 });
 
-test('review refinements keep three services, accessible territory graphic and approved testimonial content',()=>{
+test('review refinements keep three services, accessible map embed and approved testimonial content',()=>{
   assert.equal((html.match(/class="service-card"/g)||[]).length,3);
-  assert.match(html,/class="territory-map" role="group" aria-label="Interactive schematic/);
-  for(const city of ['Aurora','Lawrenceburg','Harrison','Fairfield','Cincinnati','Florence','Union']) assert.ok(html.includes(city));
-  assert.match(html,/not to scale or a coverage boundary/);
+  assert.match(html,/class="territory-map" title="Interactive map/);
+  assert.match(html,/regional, not a service boundary/);
   for(const name of ["Jeniffer Smith","Pamela Duncan","Steve Tailor"]) assert.ok(html.includes(name));
   assert.equal((html.match(/aria-label="Rated 5 out of 5"/g)||[]).length,3);
   assert.match(html,/Rate us on Google/);
   assert.match(html,/Find us on Yelp/);
 });
 
-test('map offers seven selectable communities and every example ZIP exists in the approved data',async()=>{
-  const coverage=JSON.parse(await read('src/data/coverage.json'));
-  const markers=[...html.matchAll(/data-map-city="([^"]+)" data-map-zips="([^"]+)"/g)];
-  assert.equal(markers.length,7);
-  for(const [,city,zips] of markers) for(const zip of zips.split(',')) assert.ok(Object.hasOwn(coverage,zip),city+' '+zip);
-  assert.match(html,/id="map-check"/);
+test('map uses a lazy-loaded regional embed, fallback link and local ZIP checker',()=>{
+  assert.match(html,/<iframe class="territory-map"[^>]*loading="lazy"[^>]*src="https:\/\/www\.openstreetmap\.org\/export\/embed\.html/);
+  assert.match(html,/OpenStreetMap contributors/);
+  assert.match(html,/Open Google Maps/);
+  assert.match(html,/We respond within the hour\./);
+  assert.match(html,/id="coverage-form"/);
   for(const label of ['Get water removal','Request drying','Request disinfection']) assert.ok(html.includes(label));
 });
 
@@ -102,4 +101,10 @@ test('hero has a compact, labeled inspection form and responsive photo backgroun
   assert.match(css,/flood-720\.webp/);
   assert.match(css,/flood-1320\.webp/);
   assert.match(css,/prefers-reduced-motion:no-preference.*background-attachment:fixed/);
+});
+
+test('contact section uses a navy background and contrasting light form',async()=>{
+  const css=await read('src/assets/styles/site.css');
+  assert.match(css,/\.contact-section\{background:var\(--navy\);color:white\}/);
+  assert.match(css,/\.request-main\{[^}]*background:white;color:var\(--ink\)/);
 });

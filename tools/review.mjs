@@ -20,6 +20,7 @@ html=html.replace(/  <link rel="preload"[^>]+>\n/g,'').replace('<link rel="style
 html=html.replace(/ srcset="[^"]+" sizes="[^"]+"/g,'');
 html=await replaceAsync(html,/(src|href)="(assets\/images\/[^"]+)"/g,async m=>m[1]+'="'+await data(m[2],'image/webp')+'"');
 html=html.replaceAll('href="./"','href="#main"');
+html=html.replace(/<iframe class="territory-map"[^>]*><\/iframe>/,'<div class="territory-map" style="display:grid;place-items:center;padding:1.5rem;color:#13152f;text-align:center">Interactive map available in the online preview. Open Google Maps below to view the region.</div>');
 const js=(await load('assets/scripts/coverage-data.js'))+'\n'+(await load('assets/scripts/site.js'));
 html=html.replace('</body>','<script>'+js+'</script>\n</body>');
 html=html.replace('<title>','<title>PREVIEW — ').replace('<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="noindex,nofollow">\n  <meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'; base-uri \'none\'">');

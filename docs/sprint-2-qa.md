@@ -48,3 +48,8 @@ Run `node --test tests/*.test.mjs` from the repository root; then `node tools/re
 - Navigation overlays the hero transparently at the top, changes to solid brand navy when sticky, and remains solid without JS. Desktop fixed-background effect is limited to hover-capable screens and disabled for reduced-motion preferences.
 - Compact inspection entry collects name, property ZIP and service choice, then transfers to the existing full request form for reply details. It does not send, persist or independently process customer data; Formspree still needs production configuration.
 - The rest of the approved homepage, including service cards, map, reviews and rental, stays intact. Browser-level rendering and Lighthouse verification are still launch tasks.
+
+## Regional map and unified contact color
+- User requested an actual embedded map instead of the schematic. OpenStreetMap's iframe is lazy-loaded and keyless, with attribution and an external Google Maps link; this is a regional map, not an office marker or service boundary. The ZIP checker retains the exact approved local records and does not send ZIP or contact data to the map. Offline review omits the network iframe. Google Maps Embed API needs a restricted API key if chosen later.
+- User shortened response wording to "We respond within the hour." This is a response promise, not an arrival guarantee; confirm operational ability before public launch.
+- Contact section uses brand navy around a white form and cohesive dark-blue contact panel, with white emergency block and orange CTA.

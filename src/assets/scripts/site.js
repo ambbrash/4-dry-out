@@ -52,40 +52,6 @@
     });
     zipForm.querySelector('button[type=submit]').disabled = false;
 
-    // Map markers supply illustrative ZIP examples without guessing the visitor's location.
-    const markers = document.querySelectorAll('[data-map-city]');
-    const mapSelection = document.querySelector('#map-selection');
-    const mapDescription = document.querySelector('#map-description');
-    const mapLookup = document.querySelector('#map-lookup');
-    const mapZip = document.querySelector('#map-zip');
-    const mapCheck = document.querySelector('#map-check');
-    if (markers.length && mapSelection && mapDescription && mapLookup && mapZip && mapCheck) {
-      const records = window.FOUR_DRY_OUT_COVERAGE || {};
-      markers.forEach(marker => {
-        marker.disabled = false;
-        marker.addEventListener('click', () => {
-          markers.forEach(m => m.setAttribute('aria-pressed', String(m === marker)));
-          mapSelection.textContent = marker.dataset.mapCity;
-          mapDescription.textContent = 'Example ZIPs from our territory data. Check your exact property ZIP below; coverage can vary by ZIP.';
-          const options = marker.dataset.mapZips.split(',').filter(zip => Object.hasOwn(records, zip)).map(zip => {
-            const option = document.createElement('option');
-            option.value = zip;
-            option.textContent = zip + ' — ' + (records[zip] === 'usual' ? 'Usual area' : 'Extended area');
-            return option;
-          });
-          mapZip.replaceChildren(...options);
-          mapZip.value = options[0]?.value || '';
-          mapLookup.hidden = !options.length;
-        });
-      });
-      mapCheck.addEventListener('click', () => {
-        if (!/^\d{5}$/.test(mapZip.value) || !Object.hasOwn(records, mapZip.value)) return;
-        zipInput.value = mapZip.value;
-        showCoverage(mapZip.value);
-        // Focus the existing checker; on mobile it is below the map.
-        zipInput.focus();
-      });
-    }
   }
 
   const requestService = document.querySelector('#request-service');

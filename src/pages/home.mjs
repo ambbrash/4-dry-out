@@ -1,6 +1,5 @@
 import { business as b } from '../data/business.mjs';
 import { pages } from '../data/pages.mjs';
-import { mapCities } from '../data/map-cities.mjs';
 import { testimonials } from '../data/testimonials.mjs';
 import { layout, escapeHtml } from '../layouts/site.mjs';
 
@@ -83,22 +82,14 @@ export function home() {
 </section>
 <section class="section coverage-section" id="coverage" aria-labelledby="coverage-title">
   <div class="container coverage-grid">
-    <div><p class="eyebrow">Service area</p><h2 id="coverage-title">Do we serve<br>your area?</h2><p>Greater Cincinnati, Southwest Ohio, Northern Kentucky and Southeastern Indiana. Enter your property ZIP code to check our usual service area.</p><p class="response-note">We aim to respond within an hour, often much sooner. Arrival depends on location and availability.</p></div>
+    <div><p class="eyebrow">Service area</p><h2 id="coverage-title">Do we serve<br>your area?</h2><p>Greater Cincinnati, Southwest Ohio, Northern Kentucky and Southeastern Indiana. Enter your property ZIP code to check our usual service area.</p><p class="response-note">We respond within the hour.</p></div>
     <figure class="territory-figure">
-      <div class="territory-map" role="group" aria-label="Interactive schematic of selected Tri-State communities">
-        <div class="map-region map-region-in" aria-hidden="true"></div><div class="map-region map-region-oh" aria-hidden="true"></div><div class="map-region map-region-ky" aria-hidden="true"></div>
-        <span class="map-state state-in" aria-hidden="true">IN</span><span class="map-state state-oh" aria-hidden="true">OH</span><span class="map-state state-ky" aria-hidden="true">KY</span>
-        ${mapCities.map(c=>`<button type="button" class="map-city city-${c.id}" data-map-city="${escapeHtml(c.city)}" data-map-zips="${c.zips.join(',')}" aria-label="${escapeHtml(c.city)}" aria-pressed="false" disabled>${escapeHtml(c.city.split(',')[0])}</button>`).join('')}
-      </div>
-      <div class="map-explorer">
-        <strong id="map-selection" role="status" aria-live="polite">Select a community on the map</strong>
-        <p id="map-description">Choose a marker above to see example ZIP codes and check your coverage.</p>
-        <div class="map-lookup" id="map-lookup" hidden>
-          <label for="map-zip">Example ZIP code</label>
-          <div class="map-lookup-fields"><select id="map-zip" aria-describedby="map-description"></select><button class="button button-orange" type="button" id="map-check">Check ZIP</button></div>
-        </div>
-      </div>
-      <figcaption><span class="map-legend"><span></span> Selectable Tri-State communities</span><span>Regional schematic · not to scale or a coverage boundary. ZIP lookup confirms provisional coverage, not guaranteed availability.</span></figcaption>
+      <iframe class="territory-map" title="Interactive map of the Greater Cincinnati Tri-State region" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.openstreetmap.org/export/embed.html?bbox=-85.30%2C38.83%2C-84.10%2C39.55&amp;layer=mapnik" width="630" height="400"></iframe>
+      <figcaption>
+        <div><strong>Explore the Tri-State area</strong><p>Map view is regional, not a service boundary. Check your ZIP code to confirm coverage.</p></div>
+        <a class="button button-light-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Greater+Cincinnati" target="_blank" rel="noopener noreferrer">Open Google Maps</a>
+        <small>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></small>
+      </figcaption>
     </figure>
     <div class="coverage-panel">
       <form id="coverage-form">
@@ -154,7 +145,7 @@ export function home() {
           <a href="mailto:${b.email}" class="contact-method"><strong>Email us</strong><span>${b.email}</span></a>
           <div class="contact-method unavailable"><strong>Live chat</strong><span>Pending setup</span></div>
         </div>
-        <div class="urgent-box"><p class="eyebrow">Immediate emergency?</p><p>Call for urgent water damage assistance.</p><a class="button button-navy" href="tel:${b.phone}">Call ${b.phoneDisplay}</a></div>
+        <div class="urgent-box"><p class="eyebrow">Immediate emergency?</p><p>Call for urgent water damage assistance.</p><a class="button button-orange" href="tel:${b.phone}">Call ${b.phoneDisplay}</a></div>
       </aside>
     </div>
   </div>

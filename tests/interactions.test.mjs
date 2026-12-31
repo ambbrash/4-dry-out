@@ -34,21 +34,20 @@ class Element {
   removeAttribute(name) { if(name==='data-status') delete this.dataset.status; }
 }
 function setup() {
-  const ids=['coverage-form','coverage-zip','coverage-result','coverage-contact','request-zip','request-service','request-form','reply-method','request-email','request-phone','email-field','phone-field','request-status','map-selection','map-description','map-lookup','map-zip','map-check','inspection-form','inspection-name','inspection-zip','inspection-service','request-name','site-header','utility'];
+  const ids=['coverage-form','coverage-zip','coverage-result','coverage-contact','request-zip','request-service','request-form','reply-method','request-email','request-phone','email-field','phone-field','request-status','inspection-form','inspection-name','inspection-zip','inspection-service','request-name','site-header','utility'];
   const elements=Object.fromEntries(ids.map(id=>[id,new Element()]));
   elements['reply-method'].value='email';
   const service=new Element();
   service.dataset.service='Disinfection';
-  const markers=['45030','45014','45202,45205'].map((zips,i)=>{const m=new Element();m.dataset.mapZips=zips;m.dataset.mapCity=['Harrison, OH','Fairfield, OH','Cincinnati, OH'][i];return m;});
   const document={
     querySelector:selector=>elements[selector.slice(1)] || null,
-    querySelectorAll:selector=>selector==='[data-service]'?[service]:selector==='[data-map-city]'?markers:[],
+    querySelectorAll:selector=>selector==='[data-service]'?[service]:[],
     createElement:()=>new Element(),
   };
   const window={FOUR_DRY_OUT_COVERAGE:coverage,scrollY:0,events:{},addEventListener(n,h){this.events[n]=h;}};
   elements.utility.offsetHeight=48;
   runInNewContext(code,{document,window});
-  return {elements,service,markers,window};
+  return {elements,service,window};
 }
 test('coverage form returns three truthful outcomes and passes ZIP to the request',()=>{
   const {elements:e}=setup();
@@ -97,27 +96,6 @@ test('demo request never sends a message and states preview-only outcome',()=>{
   assert.match(e['request-status'].textContent,/No message was sent/);
   e['request-form'].fire('input');
   assert.equal(e['request-status'].textContent,'');
-});
-
-test('interactive map selects cities, shows ZIP classifications and uses the existing lookup',()=>{
-  const {elements:e,markers}=setup();
-  assert.ok(markers.every(m=>m.disabled===false));
-  markers[2].fire('click');
-  assert.equal(markers[2]['aria-pressed'],'true');
-  assert.equal(markers[0]['aria-pressed'],'false');
-  assert.equal(e['map-selection'].textContent,'Cincinnati, OH');
-  assert.equal(e['map-lookup'].hidden,false);
-  assert.equal(e['map-zip'].children[0].textContent,'45202 — Usual area');
-  assert.equal(e['map-zip'].children[1].textContent,'45205 — Extended area');
-  e['map-zip'].value='45205';
-  e['map-check'].fire('click');
-  assert.equal(e['coverage-zip'].value,'45205');
-  assert.equal(e['coverage-result'].dataset.status,'extended');
-  assert.equal(e['request-zip'].value,'45205');
-  assert.equal(e['coverage-zip'].focused,true);
-  markers[0].fire('click');
-  assert.equal(markers[2]['aria-pressed'],'false');
-  assert.equal(e['map-zip'].value,'45030');
 });
 
 test('hero inspection step transfers valid data into full contact request without sending',()=>{
