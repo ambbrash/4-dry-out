@@ -29,3 +29,6 @@ Barlow Condensed/Inter default, alternate Manrope/Inter and Jost/Work Sans revie
 
 ## Revision 4
 Darker logo-blue navigation/footer, native CSS sticky translucent header (utility strip scrolls away), inverse button hovers and restrained orange urgent hover, subtle interaction states. Manrope/Work Sans provisional default, Jost, Poppins and Work Sans heading comparisons in offline review only. Visual browser validation remains pending.
+
+## Revision 5
+Brand navy #000054, dominant logo-orange pixel #D65A2D for accents, accessible darker orange #C34F26 with white normal-size button text (4.70:1), exact navy with white (18.62:1). Dark hero and dominant dark page sections, light service section and form panels, button-styled action links; response clarification moved to coverage section. Browser visual validation remains pending.

@@ -13,7 +13,7 @@ const serviceMarkup = services.map((item) => `<article class="service-card" id="
   ${photoPlaceholder(item.title)}
   <div class="service-top"><span class="service-category">${escapeHtml(item.category)}</span></div>
   <h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p>
-  <a class="text-link" href="#request" data-service="${escapeHtml(item.choice)}">Request ${escapeHtml(item.title.toLowerCase())}</a>
+  <a class="button button-outline action-link" href="#request" data-service="${escapeHtml(item.choice)}">Request ${escapeHtml(item.title.toLowerCase())}</a>
 </article>`).join('');
 
 export function home() {
@@ -28,10 +28,9 @@ export function home() {
       <h1 id="hero-title">Water damage.<br><span>Handled.</span></h1>
       <p class="hero-intro">24/7 water damage restoration, structural drying and disinfection. Or rent professional drying equipment and handle the work yourself.</p>
       <div class="hero-actions">
-        <a href="#contact" class="button button-primary">Get help now</a>
+        <a href="#contact" class="button button-orange">Get help now</a>
         <a href="#rental" class="button button-outline">Equipment rental</a>
       </div>
-      <p class="response-note"><span class="response-mark" aria-hidden="true"></span><span>We aim to respond within an hour, often much sooner. Arrival depends on location and availability.</span></p>
     </div>
     <figure class="hero-figure">
       <img src="assets/images/flood-1320.webp" srcset="assets/images/flood-720.webp 720w, assets/images/flood-1320.webp 1320w" sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 690px" width="1320" height="741" fetchpriority="high" alt="Aerial view of a residential neighborhood affected by flooding">
@@ -51,7 +50,7 @@ export function home() {
   <div class="container">
     <div class="section-heading"><div><p class="eyebrow"><span></span> Our services</p><h2 id="services-title">We don’t try to do it all.</h2></div><p>We specialize in water damage mitigation and disinfection, with a clear path from the first request to the right service.</p></div>
     <div class="service-grid">${serviceMarkup}</div>
-    <div class="service-bottom"><p>Not sure which service you need? Tell us what happened and we’ll help you determine the next step.</p><a href="#request" class="text-link" data-service="Not sure">Request an assessment</a></div>
+    <div class="service-bottom"><p>Not sure which service you need? Tell us what happened and we’ll help you determine the next step.</p><a href="#request" class="button button-outline action-link" data-service="Not sure">Request an assessment</a></div>
   </div>
 </section>
 <section class="rental" id="rental" aria-labelledby="rental-title">
@@ -67,12 +66,12 @@ export function home() {
 <section class="section about" id="about" aria-labelledby="about-title">
   <div class="container about-grid">
     <div class="about-photo-wrap">${photoPlaceholder("Our team or completed drying setup", "about-photo")}</div>
-    <div><p class="eyebrow"><span></span> About 4 Dry Out</p><h2 id="about-title">Local. Independent.<br>Focused on water.</h2><p class="lead">One company. One coordinated response.</p><p>Based in Southeastern Indiana, 4 Dry Out serves homeowners throughout the Greater Cincinnati Tri-State area. We’re an independent business, not a franchise, and we focus on water extraction, drying and disinfection.</p><div class="about-points"><span>Free estimates</span><span>Clear, itemized pricing</span><span>No off-hours surcharge</span></div><a href="#contact" class="text-link">Connect with our team</a></div>
+    <div><p class="eyebrow"><span></span> About 4 Dry Out</p><h2 id="about-title">Local. Independent.<br>Focused on water.</h2><p class="lead">One company. One coordinated response.</p><p>Based in Southeastern Indiana, 4 Dry Out serves homeowners throughout the Greater Cincinnati Tri-State area. We’re an independent business, not a franchise, and we focus on water extraction, drying and disinfection.</p><div class="about-points"><span>Free estimates</span><span>Clear, itemized pricing</span><span>No off-hours surcharge</span></div><a href="#contact" class="button button-outline action-link">Connect with our team</a></div>
   </div>
 </section>
 <section class="coverage-section" id="coverage" aria-labelledby="coverage-title">
   <div class="container coverage-grid">
-    <div><p class="eyebrow"><span></span> Service area</p><h2 id="coverage-title">Do we serve<br>your area?</h2><p>Serving Greater Cincinnati, including Southwest Ohio, Northern Kentucky and Southeastern Indiana. We can consider jobs beyond our usual service area, too.</p></div>
+    <div><p class="eyebrow"><span></span> Service area</p><h2 id="coverage-title">Do we serve<br>your area?</h2><p>Serving Greater Cincinnati, including Southwest Ohio, Northern Kentucky and Southeastern Indiana. We can consider jobs beyond our usual service area, too.</p><p class="response-note"><span class="response-mark" aria-hidden="true"></span><span>We aim to respond within an hour, often much sooner. Arrival depends on location and availability.</span></p></div>
     <div class="coverage-panel">
       <form id="coverage-form">
         <label for="coverage-zip">Property ZIP code</label>
@@ -80,8 +79,8 @@ export function home() {
         <p class="field-hint">Coverage is an estimate, not a guaranteed arrival time.</p>
       </form>
       <div class="coverage-result" id="coverage-result" role="status" aria-live="polite"></div>
-      <a id="coverage-contact" class="text-link" href="#request" hidden>Request help for this ZIP</a>
-      <noscript><p>Contact us with your ZIP code to confirm availability.</p><a href="#contact">Contact options</a></noscript>
+      <a id="coverage-contact" class="button button-outline action-link" href="#request" hidden>Request help for this ZIP</a>
+      <noscript><p>Contact us with your ZIP code to confirm availability.</p><a href="#contact" class="button button-outline action-link">Contact options</a></noscript>
     </div>
   </div>
 </section>
@@ -106,8 +105,8 @@ export function home() {
       <aside class="contact-sidebar" aria-label="Other ways to contact us">
         <h3>Prefer to message?</h3>
         <div class="contact-links">
-          <a href="sms:${b.phone}" class="contact-method"><strong>Text us</strong><span>${b.phoneDisplay}</span></a>
-          <a href="mailto:${b.email}" class="contact-method"><strong>Email us</strong><span>${b.email}</span></a>
+          <a href="sms:${b.phone}" class="button contact-method"><strong>Text us</strong><span>${b.phoneDisplay}</span></a>
+          <a href="mailto:${b.email}" class="button contact-method"><strong>Email us</strong><span>${b.email}</span></a>
           <div class="contact-method unavailable"><strong>Live chat</strong><span>Pending setup in this preview</span></div>
         </div>
         <div class="urgent-box"><strong>Immediate emergency?</strong><p>Call us for urgent water damage assistance.</p><a class="button button-primary" href="tel:${b.phone}">Call ${b.phoneDisplay}</a></div>
