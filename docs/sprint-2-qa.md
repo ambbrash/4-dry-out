@@ -42,3 +42,9 @@ Run `node --test tests/*.test.mjs` from the repository root; then `node tools/re
 - Three owner-provided quotes, names, locations and individual five-star ratings reproduced verbatim. No aggregate rating claims, stock customer portraits or review schema.
 - Google review button uses the prior owner-provided URL. Yelp button is explicitly a business search link pending the exact profile URL; not a request for Yelp reviews.
 - Confirm authenticity, consent, review links and production browser layout before launch.
+
+## Photo-led hero refinement
+- The original illustrative aerial flood photo is now a responsive full-width hero backdrop with a dark contrast overlay. The existing equipment photo moves to the About section.
+- Navigation overlays the hero transparently at the top, changes to solid brand navy when sticky, and remains solid without JS. Desktop fixed-background effect is limited to hover-capable screens and disabled for reduced-motion preferences.
+- Compact inspection entry collects name, property ZIP and service choice, then transfers to the existing full request form for reply details. It does not send, persist or independently process customer data; Formspree still needs production configuration.
+- The rest of the approved homepage, including service cards, map, reviews and rental, stays intact. Browser-level rendering and Lighthouse verification are still launch tasks.

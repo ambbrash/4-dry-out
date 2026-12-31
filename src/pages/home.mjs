@@ -28,15 +28,23 @@ export function home() {
       <h1 id="hero-title">Water damage.<br><span>Handled.</span></h1>
       <p class="hero-intro">Independent water extraction, structural drying and disinfection specialists. Here when you need us, day or night.</p>
       <div class="hero-actions">
-        <a href="#request" class="button button-orange" data-service="Not sure">Request assistance</a>
+        <a href="#inspection" class="button button-orange">Request inspection</a>
         <a href="#rental" class="button button-light-outline">Explore equipment rental</a>
       </div>
       <p class="hero-note">For an immediate emergency, <a href="tel:${b.phone}">call ${b.phoneDisplay}</a>.</p>
     </div>
-    <figure class="hero-figure">
-      <img src="assets/images/drying-equipment.webp" width="508" height="337" fetchpriority="high" alt="Blue air movers positioned on a wet floor inside a residential property">
-      <figcaption>Professional drying equipment <span>Illustrative reference image</span></figcaption>
-    </figure>
+    <div class="inspection-card" id="inspection" tabindex="-1">
+      <h2>Request an inspection</h2>
+      <p>Tell us a little about your property to get started.</p>
+      <form id="inspection-form" class="inspection-form">
+        <div class="field"><label for="inspection-name">Full name</label><input id="inspection-name" autocomplete="name" maxlength="100" placeholder="Your name" required></div>
+        <div class="field"><label for="inspection-zip">Property ZIP code</label><input id="inspection-zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="ZIP code" required></div>
+        <div class="field"><label for="inspection-service">What do you need?</label><select id="inspection-service"><option>Not sure</option>${[...services.map(s=>s.title), 'Equipment rental'].map(s=>`<option>${escapeHtml(s)}</option>`).join('')}</select></div>
+        <button class="button button-orange" type="submit" disabled>Continue request</button>
+        <p class="inspection-note">Next, choose how you'd like us to contact you.</p>
+        <noscript><p>Use the <a href="#contact">contact options</a> if JavaScript is unavailable.</p></noscript>
+      </form>
+    </div>
   </div>
   <div class="container trust-grid" aria-label="What you can expect">
     <div><strong>24/7/365</strong><span>Emergency availability</span></div>
@@ -44,6 +52,7 @@ export function home() {
     <div><strong>Independent</strong><span>Not a franchise</span></div>
     <div><strong>No surcharge</strong><span>Nights, weekends or holidays</span></div>
   </div>
+  <div class="container hero-photo-note">Illustrative flood imagery</div>
 </section>
 <section class="section services-section" id="services" aria-labelledby="services-title">
   <div class="container">
@@ -68,7 +77,7 @@ export function home() {
 </section>
 <section class="section about" id="about" aria-labelledby="about-title">
   <div class="container about-grid">
-    <figure class="about-photo"><img src="assets/images/flood-720.webp" srcset="assets/images/flood-720.webp 720w, assets/images/flood-1320.webp 1320w" sizes="(min-width: 900px) 46vw, 100vw" width="1320" height="741" loading="lazy" alt="Aerial view of a residential neighborhood affected by flooding"><figcaption>Illustrative flood imagery · not a documented 4 Dry Out project</figcaption></figure>
+    <figure class="about-photo"><img src="assets/images/drying-equipment.webp" width="508" height="337" loading="lazy" alt="Blue air movers positioned on a wet floor inside a residential property"><figcaption>Professional drying equipment · illustrative reference image</figcaption></figure>
     <div class="about-copy"><p class="eyebrow">About 4 Dry Out</p><h2 id="about-title">Local expertise.<br>Clear expectations.</h2><p>Based in Southeastern Indiana, we serve homeowners throughout the Greater Cincinnati Tri-State area. Our focus is water extraction, structural drying and disinfection — not a long list of unrelated services.</p><ul class="about-points"><li>Free estimates</li><li>Clear, itemized pricing</li><li>No off-hours surcharge</li></ul><a href="#contact" class="button button-outline">Contact our team</a></div>
   </div>
 </section>

@@ -17,6 +17,8 @@ class Element {
     this.textContent = '';
     this.children = [];
     this.button = {disabled:true};
+    const classes=new Set();
+    this.classList={add:c=>classes.add(c),contains:c=>classes.has(c),toggle:(c,v)=>v?classes.add(c):classes.delete(c)};
   }
   addEventListener(name, handler) { this.events[name] = handler; }
   fire(name, extras={}) {
@@ -32,7 +34,7 @@ class Element {
   removeAttribute(name) { if(name==='data-status') delete this.dataset.status; }
 }
 function setup() {
-  const ids=['coverage-form','coverage-zip','coverage-result','coverage-contact','request-zip','request-service','request-form','reply-method','request-email','request-phone','email-field','phone-field','request-status','map-selection','map-description','map-lookup','map-zip','map-check'];
+  const ids=['coverage-form','coverage-zip','coverage-result','coverage-contact','request-zip','request-service','request-form','reply-method','request-email','request-phone','email-field','phone-field','request-status','map-selection','map-description','map-lookup','map-zip','map-check','inspection-form','inspection-name','inspection-zip','inspection-service','request-name','site-header','utility'];
   const elements=Object.fromEntries(ids.map(id=>[id,new Element()]));
   elements['reply-method'].value='email';
   const service=new Element();
@@ -43,8 +45,10 @@ function setup() {
     querySelectorAll:selector=>selector==='[data-service]'?[service]:selector==='[data-map-city]'?markers:[],
     createElement:()=>new Element(),
   };
-  runInNewContext(code,{document,window:{FOUR_DRY_OUT_COVERAGE:coverage}});
-  return {elements,service,markers};
+  const window={FOUR_DRY_OUT_COVERAGE:coverage,scrollY:0,events:{},addEventListener(n,h){this.events[n]=h;}};
+  elements.utility.offsetHeight=48;
+  runInNewContext(code,{document,window});
+  return {elements,service,markers,window};
 }
 test('coverage form returns three truthful outcomes and passes ZIP to the request',()=>{
   const {elements:e}=setup();
@@ -114,4 +118,29 @@ test('interactive map selects cities, shows ZIP classifications and uses the exi
   markers[0].fire('click');
   assert.equal(markers[2]['aria-pressed'],'false');
   assert.equal(e['map-zip'].value,'45030');
+});
+
+test('hero inspection step transfers valid data into full contact request without sending',()=>{
+  const {elements:e}=setup();
+  assert.equal(e['inspection-form'].button.disabled,false);
+  e['inspection-name'].value='Example Person';
+  e['inspection-zip'].value='123';
+  e['inspection-form'].fire('submit');
+  assert.equal(e['request-name'].value,'');
+  e['inspection-zip'].value='45014';
+  e['inspection-service'].value='Water extraction';
+  assert.equal(e['inspection-form'].fire('submit').prevented,true);
+  assert.equal(e['request-name'].value,'Example Person');
+  assert.equal(e['request-zip'].value,'45014');
+  assert.equal(e['request-service'].value,'Water extraction');
+  assert.equal(e['request-name'].focused,true);
+});
+test('header changes from transparent overlay to solid sticky state after scrolling',()=>{
+  const {elements:e,window}=setup();
+  assert.equal(e['site-header'].classList.contains('is-overlay'),true);
+  assert.equal(e['site-header'].classList.contains('is-stuck'),false);
+  window.scrollY=50;window.events.scroll();
+  assert.equal(e['site-header'].classList.contains('is-stuck'),true);
+  window.scrollY=0;window.events.scroll();
+  assert.equal(e['site-header'].classList.contains('is-stuck'),false);
 });

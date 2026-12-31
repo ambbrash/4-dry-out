@@ -2,6 +2,17 @@
 
 // All coverage checks are local; no address, ZIP, or request details leave the page.
 (() => {
+  // The homepage navigation overlays the hero, then gains a solid background once sticky.
+  const header = document.querySelector('.site-header');
+  const utility = document.querySelector('.utility');
+  if (header && utility && typeof window.addEventListener === 'function') {
+    const updateHeader = () => header.classList.toggle('is-stuck', window.scrollY >= utility.offsetHeight);
+    header.classList.add('is-overlay');
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('resize', updateHeader);
+  }
+
   const zipForm = document.querySelector('#coverage-form');
   const zipInput = document.querySelector('#coverage-zip');
   const result = document.querySelector('#coverage-result');
@@ -83,6 +94,26 @@
       if (requestService) requestService.value = link.dataset.service;
     });
   });
+
+  // A quick inspection entry is not a second submission; it fills the existing request.
+  const inspectionForm = document.querySelector('#inspection-form');
+  const inspectionName = document.querySelector('#inspection-name');
+  const inspectionZip = document.querySelector('#inspection-zip');
+  const inspectionService = document.querySelector('#inspection-service');
+  const requestName = document.querySelector('#request-name');
+  if (inspectionForm && inspectionName && inspectionZip && inspectionService && requestName && requestZip && requestService) {
+    inspectionForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = inspectionName.value.trim();
+      const zip = inspectionZip.value.trim();
+      if (!name || !/^\d{5}$/.test(zip)) return;
+      requestName.value = name;
+      requestZip.value = zip;
+      requestService.value = inspectionService.value;
+      requestName.focus();
+    });
+    inspectionForm.querySelector('button[type=submit]').disabled = false;
+  }
 
   const requestForm = document.querySelector('#request-form');
   const replyMethod = document.querySelector('#reply-method');

@@ -26,6 +26,8 @@ export function layout({ title, description, path = "/", content }) {
   <meta property="og:description" content="${escapeHtml(description)}">
   <link rel="icon" type="image/webp" href="assets/images/logo.webp">
   <link rel="preload" href="assets/fonts/manrope-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" as="image" href="assets/images/flood-720.webp" media="(max-width: 779px)">
+  <link rel="preload" as="image" href="assets/images/flood-1320.webp" media="(min-width: 780px)">
   <link rel="stylesheet" href="assets/styles/site.css">
   <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:b.name,legalName:b.legalName,url:b.domain,telephone:b.phone,email:b.email,areaServed:["Southwest Ohio","Northern Kentucky","Southeastern Indiana","Greater Cincinnati"]}).replace(/</g,"\\u003c")}</script>
   <script src="assets/scripts/coverage-data.js" defer></script>

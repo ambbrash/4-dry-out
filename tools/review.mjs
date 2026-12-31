@@ -15,6 +15,7 @@ async function replaceAsync(str, regex, replacement) {
 let html=await load('index.html');
 let css=await load('assets/styles/site.css');
 css=await replaceAsync(css,/url\("\.\.\/fonts\/([^"]+)"\)/g,async m=>'url("'+await data('assets/fonts/'+m[1],'font/woff')+'")');
+css=await replaceAsync(css,/url\("\.\.\/images\/([^"]+)"\)/g,async m=>'url("'+await data('assets/images/'+m[1],'image/webp')+'")');
 html=html.replace(/  <link rel="preload"[^>]+>\n/g,'').replace('<link rel="stylesheet" href="assets/styles/site.css">','<style>'+css+'</style>').replace(/  <script src="assets\/scripts\/[^"]+" defer><\/script>\n/g,'');
 html=html.replace(/ srcset="[^"]+" sizes="[^"]+"/g,'');
 html=await replaceAsync(html,/(src|href)="(assets\/images\/[^"]+)"/g,async m=>m[1]+'="'+await data(m[2],'image/webp')+'"');

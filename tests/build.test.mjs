@@ -13,7 +13,7 @@ test('preview is blocked from indexing and no live form endpoint exists',async()
  assert.match(html, /name="robots" content="noindex,nofollow"/);
  assert.match(await read('dist/robots.txt'), /Disallow: \//);
  assert.equal(/<form[^>]+action=/.test(html),false);
- assert.equal((html.match(/type="submit" disabled/g)||[]).length,2);
+ assert.equal((html.match(/type="submit" disabled/g)||[]).length,3);
 });
 test('one H1, title, description and landmarks',()=>{
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
@@ -89,4 +89,17 @@ test('map offers seven selectable communities and every example ZIP exists in th
   for(const [,city,zips] of markers) for(const zip of zips.split(',')) assert.ok(Object.hasOwn(coverage,zip),city+' '+zip);
   assert.match(html,/id="map-check"/);
   for(const label of ['Get water removal','Request drying','Request disinfection']) assert.ok(html.includes(label));
+});
+
+test('hero has a compact, labeled inspection form and responsive photo background',async()=>{
+  assert.match(html,/<div class="inspection-card" id="inspection"/);
+  assert.match(html,/id="inspection-form"/);
+  assert.match(html,/Continue request/);
+  for(const id of ['inspection-name','inspection-zip','inspection-service']) assert.ok(html.includes('for="'+id+'"'));
+  const css=await read('src/assets/styles/site.css');
+  assert.match(css,/is-overlay:not\(\.is-stuck\)/);
+  assert.match(css,/is-overlay\.is-stuck/);
+  assert.match(css,/flood-720\.webp/);
+  assert.match(css,/flood-1320\.webp/);
+  assert.match(css,/prefers-reduced-motion:no-preference.*background-attachment:fixed/);
 });
