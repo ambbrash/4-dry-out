@@ -183,3 +183,15 @@ test('expanded pages show approved facts, selected professional rates and no una
  assert.match(contact,/What happens after you contact us/);
  assert.match(contact,/action="https:\/\/formspree\.io\/f\/mgayqdla" method="post"/);
 });
+
+test('owner-led positioning and fogging copy remain visible without a forced heading break',async()=>{
+ const about=await read('dist/about/index.html');
+ const disinfection=await read('dist/services/disinfection/index.html');
+ assert.match(html,/<h2 id="services-title">We don’t try to do it all\.<\/h2>/);
+ assert.match(html,/Owner on every job/);
+ assert.match(about,/A\+ BBB rating/);
+ assert.match(about,/15 years without a customer complaint/);
+ assert.match(about,/20 years of industry experience/);
+ assert.match(disinfection,/antimicrobial fogging/i);
+ assert.match(disinfection,/COVID-19-related inquiries/);
+});

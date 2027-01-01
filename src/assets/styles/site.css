@@ -388,3 +388,6 @@ a.contact-method:hover span{color:white}
 .additional-service .button{justify-self:start}
 .footer-bottom a{color:inherit;margin-left:.6rem}
 @media(min-width:780px){.additional-service{grid-template-columns:auto minmax(0,1fr) auto}}
+
+/* Give the short service headline sufficient space; allow natural wrapping on narrow screens. */
+@media(min-width:780px){.services-section .section-heading{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.services-section #services-title{font-size:clamp(2rem,3.65vw,3.5rem)}}

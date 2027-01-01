@@ -31,3 +31,5 @@ The eight core routes are now built, with a preview privacy page and custom 404 
 The original logo is preserved visually, cropped and compressed, not redesigned. Aerial flood image from prior owner draft is illustrative, not presented as a 4 Dry Out job; confirm usage rights or replace before launch. The existing equipment photo is also illustrative and relatively low-resolution; replace both references with verified original or licensed high-quality photographs before launch.
 
 For the offline design review, run `node src/build.mjs` followed by `node tools/review.mjs /path/to/review.html`. Archived font comparisons in design/fonts are not published or used by the current design.
+
+Owner-confirmed copy: owner on every mitigation job, 20+ years industry experience, A+ BBB rating, 15 years with no customer complaints, and antimicrobial fogging as a disinfection offering. Verify current BBB rating and complaint record before production; confirm product-label scope for fogging and do not claim COVID-19 efficacy.
