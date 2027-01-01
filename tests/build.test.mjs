@@ -60,7 +60,7 @@ test('key color combinations exceed WCAG AA text contrast',()=>{
     const rgb=hex.match(/\w\w/g).map(s=>parseInt(s,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
     return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;
   };
-  for(const [fg,bg] of [['ffffff','b74220'],['ffffff','000054'],['d0d1df','09092b'],['50566a','f7f7f4'],['ff9b79','09092b'],['d0d1df','10106a'],['50566a','ffffff'],['b74220','f7f7f4']]){
+  for(const [fg,bg] of [['ffffff','b74220'],['ffffff','000054'],['d0d1df','09092b'],['50566a','f7f7f4'],['ff9b79','09092b'],['d0d1df','10106a'],['50566a','ffffff'],['b74220','f7f7f4'],['d65a2d','09092b'],['000054','eef0f8'],['50566a','eef0f8']]){
     const l=[lum(fg),lum(bg)].sort((a,b)=>b-a);
     assert.ok((l[0]+.05)/(l[1]+.05)>=4.5,fg+' / '+bg);
   }
@@ -87,13 +87,13 @@ test('map uses a lazy-loaded regional embed, fallback link and local ZIP checker
   assert.match(html,/Open Google Maps/);
   assert.match(html,/We respond within the hour\./);
   assert.match(html,/id="coverage-form"/);
-  for(const label of ['Get water removal','Request drying','Request disinfection']) assert.ok(html.includes(label));
+  for(const label of ['Get water removal','Get drying help','Explore disinfection']) assert.ok(html.includes(label));
 });
 
 test('hero has a compact, labeled inspection form and responsive photo background',async()=>{
   assert.match(html,/<div class="inspection-card" id="inspection"/);
   assert.match(html,/id="inspection-form"/);
-  assert.match(html,/Continue request/);
+  assert.match(html,/>Continue<\/button>/);
   for(const id of ['inspection-name','inspection-zip','inspection-service']) assert.ok(html.includes('for="'+id+'"'));
   const css=await read('src/assets/styles/site.css');
   assert.match(css,/is-overlay:not\(\.is-stuck\)/);
@@ -107,4 +107,10 @@ test('contact section uses a navy background and contrasting light form',async()
   const css=await read('src/assets/styles/site.css');
   assert.match(css,/\.contact-section\{background:var\(--navy\);color:white\}/);
   assert.match(css,/\.request-main\{[^}]*background:white;color:var\(--ink\)/);
+  assert.match(css,/\.contact-sidebar\{background:#eef0f8;[^}]*color:var\(--navy\)/);
+  assert.match(css,/\.testimonials-section\{background:var\(--paper\);color:var\(--ink\)\}/);
+  assert.match(css,/\.hero h1 span\{color:var\(--logo-orange\)\}/);
+  assert.doesNotMatch(css,/\.site-header\{[^}]*border-bottom/);
+  assert.match(html,/Get help now/);
+  assert.match(html,/Check rental availability/);
 });

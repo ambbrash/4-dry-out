@@ -5,8 +5,8 @@ import { layout, escapeHtml } from '../layouts/site.mjs';
 
 const services = [
   { id: 'extraction', title: 'Water extraction', description: 'Remove standing water from your property so the drying process can begin.', detail: 'Leaks, flooding and unwanted water', icon: 'water', action: 'Get water removal' },
-  { id: 'drying', title: 'Structural drying', description: 'Address moisture left behind in affected building materials after water removal.', detail: 'Professional drying of affected materials', icon: 'air', action: 'Request drying' },
-  { id: 'disinfection', title: 'Disinfection', description: 'Request disinfection alongside water damage mitigation or as a standalone service.', detail: 'Standalone or coordinated with drying', icon: 'clean', action: 'Request disinfection' },
+  { id: 'drying', title: 'Structural drying', description: 'Address moisture left behind in affected building materials after water removal.', detail: 'Professional drying of affected materials', icon: 'air', action: 'Get drying help' },
+  { id: 'disinfection', title: 'Disinfection', description: 'Disinfection is available alongside water damage mitigation or as a standalone service.', detail: 'Standalone or coordinated with drying', icon: 'clean', action: 'Explore disinfection' },
 ];
 
 // Simple CSS marks are purely decorative; service names are always text.
@@ -27,7 +27,7 @@ export function home() {
       <h1 id="hero-title">Water damage.<br><span>Handled.</span></h1>
       <p class="hero-intro">Independent water extraction, structural drying and disinfection specialists. Here when you need us, day or night.</p>
       <div class="hero-actions">
-        <a href="#inspection" class="button button-orange">Request inspection</a>
+        <a href="#inspection" class="button button-orange">Get an inspection</a>
         <a href="#rental" class="button button-light-outline">Explore equipment rental</a>
       </div>
       <p class="hero-note">For an immediate emergency, <a href="tel:${b.phone}">call ${b.phoneDisplay}</a>.</p>
@@ -39,7 +39,7 @@ export function home() {
         <div class="field"><label for="inspection-name">Full name</label><input id="inspection-name" autocomplete="name" maxlength="100" placeholder="Your name" required></div>
         <div class="field"><label for="inspection-zip">Property ZIP code</label><input id="inspection-zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="ZIP code" required></div>
         <div class="field"><label for="inspection-service">What do you need?</label><select id="inspection-service"><option>Not sure</option>${[...services.map(s=>s.title), 'Equipment rental'].map(s=>`<option>${escapeHtml(s)}</option>`).join('')}</select></div>
-        <button class="button button-orange" type="submit" disabled>Continue request</button>
+        <button class="button button-orange" type="submit" disabled>Continue</button>
         <p class="inspection-note">Next, choose how you'd like us to contact you.</p>
         <noscript><p>Use the <a href="#contact">contact options</a> if JavaScript is unavailable.</p></noscript>
       </form>
@@ -57,12 +57,12 @@ export function home() {
   <div class="container">
     <div class="section-heading"><div><p class="eyebrow">Professional services</p><h2 id="services-title">We don’t try to do it all.</h2></div><p>We focus on water damage mitigation and disinfection. One company. One coordinated response.</p></div>
     <div class="service-grid">${serviceMarkup}</div>
-    <div class="service-bottom"><p>Not sure what you need? Tell us what happened and we’ll help determine the next step.</p><a href="#request" class="button button-navy" data-service="Not sure">Request an assessment</a></div>
+    <div class="service-bottom"><p>Not sure what you need? Tell us what happened and we’ll help determine the next step.</p><a href="#request" class="button button-navy" data-service="Not sure">Get an assessment</a></div>
   </div>
 </section>
 <section class="section rental" id="rental" aria-labelledby="rental-title">
   <div class="container rental-grid">
-    <div class="rental-copy"><p class="eyebrow">DIY equipment rental</p><h2 id="rental-title">Your project.<br>Our equipment.</h2><p class="lead">Prefer to handle the cleanup and drying yourself? Rent professional drying equipment with delivery, setup and pickup.</p><a class="button button-orange" href="#request" data-service="Equipment rental">Request equipment</a></div>
+    <div class="rental-copy"><p class="eyebrow">DIY equipment rental</p><h2 id="rental-title">Your project.<br>Our equipment.</h2><p class="lead">Prefer to handle the cleanup and drying yourself? Rent professional drying equipment with delivery, setup and pickup.</p><a class="button button-orange" href="#request" data-service="Equipment rental">Check rental availability</a></div>
     <div class="rental-details">
       <div class="rental-label"><span class="tag">DIY option</span><h3>We supply the equipment.<br>You handle the drying.</h3></div>
       <ol class="rental-process">
@@ -98,7 +98,7 @@ export function home() {
         <p class="field-hint">Outside our usual area? We can still check availability.</p>
       </form>
       <div class="coverage-result" id="coverage-result" role="status" aria-live="polite"></div>
-      <a id="coverage-contact" class="button button-light-outline" href="#request" hidden>Request help for this ZIP</a>
+      <a id="coverage-contact" class="button button-light-outline" href="#request" hidden>Get help in this area</a>
       <noscript><p>Contact us with your ZIP code to confirm availability.</p><a href="#contact" class="button button-light-outline">Contact options</a></noscript>
     </div>
   </div>
@@ -122,10 +122,10 @@ export function home() {
 </section>
 <section class="section contact-section" id="contact" aria-labelledby="contact-title">
   <div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Contact 4 Dry Out</p><h2 id="contact-title">Let’s get to work.</h2></div><p>Send a request, text or email. For an immediate emergency, call us directly.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">Contact 4 Dry Out</p><h2 id="contact-title">Let’s get to work.</h2></div><p>Reach out by form, text or email. For an immediate emergency, call us directly.</p></div>
     <div class="request-grid" id="request">
       <div class="request-main">
-        <div class="request-head"><h3>Request assistance</h3><p>Tell us what you need and how you prefer to hear back.</p></div>
+        <div class="request-head"><h3>Tell us what you need</h3><p>Choose a service and your preferred contact method.</p></div>
         <form id="request-form" class="request-form">
           <div class="field"><label for="request-name">Full name</label><input id="request-name" name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></div>
           <div class="field"><label for="request-zip">Property ZIP code</label><input id="request-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required placeholder="ZIP code"></div>
@@ -134,7 +134,7 @@ export function home() {
           <div class="field" id="email-field"><label for="request-email">Email address</label><input id="request-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
           <div class="field" id="phone-field" hidden><label for="request-phone">Phone number</label><input id="request-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" disabled></div>
           <div class="field full"><label for="request-details">Tell us what happened <span>(optional)</span></label><textarea id="request-details" name="details" rows="3" maxlength="1000" placeholder="Briefly describe the damage or rental needs"></textarea></div>
-          <div class="full request-submit"><button class="button button-orange" type="submit" disabled>Preview request</button><p class="preview-note">Development preview only. Use fictional information; no message is sent.</p><p id="request-status" class="form-status" role="status" aria-live="polite"></p></div>
+          <div class="full request-submit"><button class="button button-orange" type="submit" disabled>Preview message</button><p class="preview-note">Development preview only. Use fictional information; no message is sent.</p><p id="request-status" class="form-status" role="status" aria-live="polite"></p></div>
           <noscript><p>Use the direct contact options to get in touch.</p></noscript>
         </form>
       </div>

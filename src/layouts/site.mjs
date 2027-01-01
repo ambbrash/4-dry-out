@@ -45,10 +45,10 @@ export function layout({ title, description, path = "/", content }) {
     <div class="container nav-shell">
       <a class="brand" href="./" aria-label="4 Dry Out home"><img src="assets/images/logo.webp" width="520" height="183" alt="4 Dry Out — Emergency Property Damage Experts"></a>
       <nav class="desktop-nav" aria-label="Main navigation">${navigation()}</nav>
-      <a href="#request" class="button button-orange nav-cta">Request help</a>
+      <a href="#request" class="button button-orange nav-cta">Get help now</a>
       <details class="mobile-nav">
         <summary aria-label="Main menu"><span class="menu-bars" aria-hidden="true"></span><span>Menu</span></summary>
-        <nav aria-label="Mobile navigation">${navigation()}<a href="#contact" class="button button-orange">Request help</a></nav>
+        <nav aria-label="Mobile navigation">${navigation()}<a href="#contact" class="button button-orange">Get help now</a></nav>
       </details>
     </div>
   </header>
