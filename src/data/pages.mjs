@@ -1,4 +1,13 @@
-// Page metadata is centralized; unbuilt routes are intentionally not linked/indexed.
+// Page metadata is centralized. All preview routes remain noindex until launch.
 export const pages = Object.freeze({
   home: { path: '/', title: '24/7 Water Damage Restoration | Greater Cincinnati | 4 Dry Out', description: 'Independent water damage mitigation in Greater Cincinnati, Southwest Ohio, Northern Kentucky and Southeastern Indiana. Water extraction, structural drying, disinfection and DIY equipment rental.' },
+  services: { path: '/services/', title: 'Water Damage & Disinfection Services | Greater Cincinnati | 4 Dry Out', description: 'Explore professional water extraction, structural drying and disinfection from independent Greater Cincinnati Tri-State water damage specialists.' },
+  extraction: { path: '/services/water-extraction/', title: 'Emergency Water Extraction & Removal | Greater Cincinnati | 4 Dry Out', description: 'Get help removing standing water after water damage in Greater Cincinnati and the Tri-State area. Available 24/7 with free estimates.' },
+  drying: { path: '/services/structural-drying/', title: 'Structural Drying After Water Damage | Greater Cincinnati | 4 Dry Out', description: 'Professional structural drying for moisture left behind after water damage in the Greater Cincinnati Tri-State area.' },
+  disinfection: { path: '/services/disinfection/', title: 'Property Disinfection Services | Greater Cincinnati | 4 Dry Out', description: 'Ask about standalone property disinfection or disinfection coordinated with water damage mitigation across the Greater Cincinnati Tri-State.' },
+  rental: { path: '/equipment-rental/', title: 'DIY Drying Equipment Rental With Delivery | Cincinnati Tri-State | 4 Dry Out', description: 'Rent professional drying equipment with delivery, setup and pickup. DIY water damage drying in Greater Cincinnati and the Tri-State area.' },
+  about: { path: '/about/', title: 'About 4 Dry Out | Independent Water Damage Specialists', description: 'Meet 4 Dry Out, an independent water mitigation company serving Greater Cincinnati and the Tri-State region since 2011.' },
+  contact: { path: '/contact-us/', title: 'Contact 4 Dry Out | Water Damage Help & Equipment Rental', description: 'Get water damage assistance, ask about disinfection or equipment rental, or check your Greater Cincinnati Tri-State service ZIP.' },
+  privacy: { path: '/privacy/', title: 'Privacy | 4 Dry Out', description: 'Contact and data-handling information for the 4 Dry Out website development preview.' },
+  notFound: { path: '/404.html', title: 'Page Not Found | 4 Dry Out', description: 'Find services, equipment rental or contact 4 Dry Out.' },
 });

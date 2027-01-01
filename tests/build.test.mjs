@@ -126,3 +126,39 @@ test('all form fields have non-shifting hover and keyboard focus feedback',async
   assert.ok(css.includes('.inspection-card:hover,.request-main:hover'));
   assert.ok(css.includes('input:focus-visible,select:focus-visible,textarea:focus-visible'));
 });
+
+test('all ten preview routes have unique metadata, working navigation, anchors and assets',async()=>{
+  const {pages}=await import('../src/data/pages.mjs');
+  const titles=new Set(), descriptions=new Set();
+  const rendered=new Map();
+  for(const {path,title,description} of Object.values(pages)){
+    const file=path.endsWith('/')?path+'index.html':path;
+    const page=await read('dist'+file);
+    rendered.set(path,page);
+    assert.equal((page.match(/<h1\b/g)||[]).length,1,path);
+    assert.match(page,/name="robots" content="noindex,nofollow"/);
+    assert.ok(page.includes('rel="canonical" href="https://4dryout.com'+path+'"'),path);
+    assert.ok(!titles.has(title)); titles.add(title);
+    assert.ok(!descriptions.has(description)); descriptions.add(description);
+    assert.doesNotMatch(page,/<form[^>]+action=/);
+  }
+  assert.equal(rendered.size,10);
+  for(const [path,page] of rendered){
+    const base='https://4dryout.com'+path;
+    const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(new Set(ids).size,ids.length,path);
+    for(const [,raw] of page.matchAll(/(?:href|src)="([^"]+)"/g)){
+      const target=new URL(raw.replaceAll('&amp;','&'),base);
+      if(target.origin!=='https://4dryout.com') continue;
+      const related=rendered.get(target.pathname);
+      if(related!==undefined){
+        if(target.hash) assert.ok(related.includes('id="'+target.hash.slice(1)+'"'),path+' -> '+raw);
+      }else if(target.pathname.startsWith('/assets/')){
+        assert.ok((await stat(resolve(root,'dist',target.pathname.slice(1)))).isFile(),path+' -> '+raw);
+      }else assert.fail(path+' -> missing route '+raw);
+    }
+  }
+  const contact=rendered.get('/contact-us/');
+  for(const id of ['request-form','coverage-form','coverage-contact']) assert.ok(contact.includes('id="'+id+'"'));
+  assert.match(rendered.get('/services/disinfection/'),/service=Disinfection#request/);
+});

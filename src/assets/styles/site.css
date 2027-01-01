@@ -235,3 +235,50 @@ a.contact-method:hover span{color:white}
 }
 @media(min-width:1024px) and (hover:hover) and (prefers-reduced-motion:no-preference){.hero{background-attachment:fixed}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Interior pages share the approved homepage design system. */
+.desktop-nav a[aria-current="page"],.mobile-nav a[aria-current="page"]{color:#ffc5b2}
+.service-title-link{text-decoration:none;color:inherit}
+.service-title-link:hover{color:var(--orange)}
+.rental-copy .button+.button{margin-left:.6rem;margin-top:.6rem}
+.inner-hero{background:var(--navy);color:white;padding-block:2rem clamp(3.5rem,7vw,6.5rem)}
+.breadcrumb{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.88rem;margin-bottom:clamp(2rem,5vw,4rem);color:var(--light-muted)}
+.breadcrumb a:hover{color:white}
+.inner-hero .eyebrow,.inner-aside .eyebrow{color:#ff9b79}
+.inner-hero h1{font-size:clamp(2.75rem,6vw,4.85rem);max-width:16ch}
+.inner-hero-grid{display:grid;gap:2rem;align-items:end}
+.inner-lead{font-size:clamp(1.08rem,1.6vw,1.25rem);color:var(--light-muted);max-width:38rem;margin-top:1.35rem}
+.inner-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.inner-aside{border:1px solid #7676ac;background:#11116a;border-radius:var(--radius);padding:clamp(1.35rem,3vw,2rem)}
+.inner-aside h2{font-size:clamp(1.5rem,2.5vw,2.3rem);max-width:18ch}
+.inner-aside p:not(.eyebrow){color:var(--light-muted);margin-top:1rem}
+.interior-section{background:var(--paper);color:var(--ink)}
+.interior-section h2{max-width:24ch}
+.interior-cards,.info-list,.faq-list{margin-top:2rem}
+.info-list{display:grid;list-style:none;padding:0;gap:1rem}
+.info-list li{border-left:3px solid var(--logo-orange);padding:1.1rem 1.35rem;background:white;border-radius:0 var(--radius) var(--radius) 0}
+.info-list strong{font-size:1.12rem;color:var(--navy)}
+.info-list p{color:var(--muted);margin-top:.5rem}
+.soft-section{background:#eef0f8}
+.faq-list{max-width:58rem;display:grid;gap:.7rem}
+.faq-list details{background:white;border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem}
+.faq-list summary{font-weight:700;cursor:pointer;color:var(--navy);min-height:44px;align-content:center}
+.faq-list summary:hover{color:var(--orange)}
+.faq-list p{color:var(--muted);padding-top:.65rem}
+.inner-body{max-width:64ch;color:var(--muted);font-size:1.08rem;margin-top:1.25rem}
+.feature-grid{display:grid;gap:2rem;align-items:center}
+.related-strip{background:white;padding-block:2.5rem}
+.related-inner,.inner-cta-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem}
+.related-inner h2{font-size:1.15rem;color:var(--muted)}
+.related-inner p{font-weight:700;font-size:1.5rem;color:var(--navy)}
+.inner-cta{background:var(--night);color:white;padding-block:clamp(3rem,6vw,5rem)}
+.inner-cta h2{font-size:clamp(1.8rem,4vw,3rem)}
+.inner-cta p{color:var(--light-muted);margin-top:.75rem;max-width:52ch}
+.narrow-content{max-width:70ch}.narrow-content .breadcrumb{color:var(--muted)}.narrow-content .breadcrumb a:hover{color:var(--orange)}
+.contact-section h1{font-size:clamp(2.6rem,5vw,4.7rem)}
+@media(min-width:780px){
+  .inner-hero-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,6rem)}
+  .info-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feature-grid{grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem)}
+  .feature-grid .info-list{grid-template-columns:1fr}
+}

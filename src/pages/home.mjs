@@ -3,16 +3,16 @@ import { pages } from '../data/pages.mjs';
 import { testimonials } from '../data/testimonials.mjs';
 import { layout, escapeHtml } from '../layouts/site.mjs';
 
-const services = [
-  { id: 'extraction', title: 'Water extraction', description: 'Remove standing water from your property so the drying process can begin.', detail: 'Leaks, flooding and unwanted water', icon: 'water', action: 'Get water removal' },
-  { id: 'drying', title: 'Structural drying', description: 'Address moisture left behind in affected building materials after water removal.', detail: 'Professional drying of affected materials', icon: 'air', action: 'Get drying help' },
-  { id: 'disinfection', title: 'Disinfection', description: 'Disinfection is available alongside water damage mitigation or as a standalone service.', detail: 'Standalone or coordinated with drying', icon: 'clean', action: 'Explore disinfection' },
+export const services = [
+  { id: 'extraction', path: '/services/water-extraction/', title: 'Water extraction', description: 'Remove standing water from your property so the drying process can begin.', detail: 'Leaks, flooding and unwanted water', icon: 'water', action: 'Get water removal' },
+  { id: 'drying', path: '/services/structural-drying/', title: 'Structural drying', description: 'Address moisture left behind in affected building materials after water removal.', detail: 'Professional drying of affected materials', icon: 'air', action: 'Get drying help' },
+  { id: 'disinfection', path: '/services/disinfection/', title: 'Disinfection', description: 'Disinfection is available alongside water damage mitigation or as a standalone service.', detail: 'Standalone or coordinated with drying', icon: 'clean', action: 'Explore disinfection' },
 ];
 
 // Simple CSS marks are purely decorative; service names are always text.
 const serviceMarkup = services.map(s => `<article class="service-card" id="${s.id}">
   <span class="service-mark mark-${s.icon}" aria-hidden="true"></span>
-  <div class="service-info"><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.description)}</p></div>
+  <div class="service-info"><h3><a class="service-title-link" href="${s.path}">${escapeHtml(s.title)}</a></h3><p>${escapeHtml(s.description)}</p></div>
   <div class="service-action"><a class="button button-outline" href="#request" data-service="${escapeHtml(s.title)}">${escapeHtml(s.action)}</a></div>
 </article>`).join('');
 
@@ -28,7 +28,7 @@ export function home() {
       <p class="hero-intro">Independent water extraction, structural drying and disinfection specialists. Here when you need us, day or night.</p>
       <div class="hero-actions">
         <a href="#inspection" class="button button-orange">Get an inspection</a>
-        <a href="#rental" class="button button-light-outline">Explore equipment rental</a>
+        <a href="/equipment-rental/" class="button button-light-outline">Explore equipment rental</a>
       </div>
       <p class="hero-note">For an immediate emergency, <a href="tel:${b.phone}">call ${b.phoneDisplay}</a>.</p>
     </div>
@@ -62,7 +62,7 @@ export function home() {
 </section>
 <section class="section rental" id="rental" aria-labelledby="rental-title">
   <div class="container rental-grid">
-    <div class="rental-copy"><p class="eyebrow">DIY equipment rental</p><h2 id="rental-title">Your project.<br>Our equipment.</h2><p class="lead">Prefer to handle the cleanup and drying yourself? Rent professional drying equipment with delivery, setup and pickup.</p><a class="button button-orange" href="#request" data-service="Equipment rental">Check rental availability</a></div>
+    <div class="rental-copy"><p class="eyebrow">DIY equipment rental</p><h2 id="rental-title">Your project.<br>Our equipment.</h2><p class="lead">Prefer to handle the cleanup and drying yourself? Rent professional drying equipment with delivery, setup and pickup.</p><a class="button button-orange" href="#request" data-service="Equipment rental">Check rental availability</a><a class="button button-light-outline" href="/equipment-rental/">Rental details</a></div>
     <div class="rental-details">
       <div class="rental-label"><span class="tag">DIY option</span><h3>We supply the equipment.<br>You handle the drying.</h3></div>
       <ol class="rental-process">
@@ -77,10 +77,32 @@ export function home() {
 <section class="section about" id="about" aria-labelledby="about-title">
   <div class="container about-grid">
     <figure class="about-photo"><img src="assets/images/drying-equipment.webp" width="508" height="337" loading="lazy" alt="Blue air movers positioned on a wet floor inside a residential property"><figcaption>Professional drying equipment · illustrative reference image</figcaption></figure>
-    <div class="about-copy"><p class="eyebrow">About 4 Dry Out</p><h2 id="about-title">Local expertise.<br>Clear expectations.</h2><p>Based in Southeastern Indiana, we serve homeowners throughout the Greater Cincinnati Tri-State area. Our focus is water extraction, structural drying and disinfection — not a long list of unrelated services.</p><ul class="about-points"><li>Free estimates</li><li>Clear, itemized pricing</li><li>No off-hours surcharge</li></ul><a href="#contact" class="button button-outline">Contact our team</a></div>
+    <div class="about-copy"><p class="eyebrow">About 4 Dry Out</p><h2 id="about-title">Local expertise.<br>Clear expectations.</h2><p>Based in Southeastern Indiana, we serve homeowners throughout the Greater Cincinnati Tri-State area. Our focus is water extraction, structural drying and disinfection — not a long list of unrelated services.</p><ul class="about-points"><li>Free estimates</li><li>Clear, itemized pricing</li><li>No off-hours surcharge</li></ul><a href="/about/" class="button button-outline">About our team</a></div>
   </div>
 </section>
-<section class="section coverage-section" id="coverage" aria-labelledby="coverage-title">
+${coverageSection()}
+<section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="section-heading"><div><p class="eyebrow">Customer experiences</p><h2 id="testimonials-title">What our customers say.</h2></div><p>Feedback from homeowners who have worked with 4 Dry Out.</p></div>
+    <div class="testimonial-grid">
+      ${testimonials.map(t=>`<article class="testimonial-card">
+        <div class="review-stars" role="img" aria-label="Rated ${t.stars} out of 5">${'★'.repeat(t.stars)}</div>
+        <blockquote><p>“${escapeHtml(t.quote)}”</p></blockquote>
+        <div class="review-person"><span class="review-initials" aria-hidden="true">${escapeHtml(t.name.split(' ').map(n=>n[0]).join(''))}</span><div><strong>${escapeHtml(t.name)}</strong><span>${escapeHtml(t.city)}</span></div></div>
+      </article>`).join('')}
+    </div>
+    <div class="review-platforms">
+      <div class="review-platform-intro"><h3>We value your feedback.</h3><p>Share your experience or read more reviews.</p></div>
+      <a class="review-platform" href="https://share.google/N0aZ0VvMJr8zo7j50" target="_blank" rel="noopener noreferrer"><span class="platform-mark platform-google" aria-hidden="true">G</span><span><strong>Rate us on Google</strong><small>Share your experience</small></span></a>
+      <a class="review-platform" href="https://www.yelp.com/search?find_desc=4+Dry+Out&amp;find_loc=Rising+Sun%2C+IN" target="_blank" rel="noopener noreferrer"><span class="platform-mark platform-yelp" aria-hidden="true">Yelp</span><span><strong>Find us on Yelp</strong><small>Search for our listing</small></span></a>
+    </div>
+  </div>
+</section>
+${contactSection()}`,
+  });
+}
+
+export function coverageSection() { return `<section class="section coverage-section" id="coverage" aria-labelledby="coverage-title">
   <div class="container coverage-grid">
     <div><p class="eyebrow">Service area</p><h2 id="coverage-title">Do we serve<br>your area?</h2><p>Greater Cincinnati, Southwest Ohio, Northern Kentucky and Southeastern Indiana. Enter your property ZIP code to check our usual service area.</p><p class="response-note">We respond within the hour.</p></div>
     <figure class="territory-figure">
@@ -102,27 +124,11 @@ export function home() {
       <noscript><p>Contact us with your ZIP code to confirm availability.</p><a href="#contact" class="button button-light-outline">Contact options</a></noscript>
     </div>
   </div>
-</section>
-<section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+</section>`; }
+
+export function contactSection({standalone=false}={}) { return `<section class="section contact-section" id="contact" aria-labelledby="contact-title">
   <div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Customer experiences</p><h2 id="testimonials-title">What our customers say.</h2></div><p>Feedback from homeowners who have worked with 4 Dry Out.</p></div>
-    <div class="testimonial-grid">
-      ${testimonials.map(t=>`<article class="testimonial-card">
-        <div class="review-stars" role="img" aria-label="Rated ${t.stars} out of 5">${'★'.repeat(t.stars)}</div>
-        <blockquote><p>“${escapeHtml(t.quote)}”</p></blockquote>
-        <div class="review-person"><span class="review-initials" aria-hidden="true">${escapeHtml(t.name.split(' ').map(n=>n[0]).join(''))}</span><div><strong>${escapeHtml(t.name)}</strong><span>${escapeHtml(t.city)}</span></div></div>
-      </article>`).join('')}
-    </div>
-    <div class="review-platforms">
-      <div class="review-platform-intro"><h3>We value your feedback.</h3><p>Share your experience or read more reviews.</p></div>
-      <a class="review-platform" href="https://share.google/N0aZ0VvMJr8zo7j50" target="_blank" rel="noopener noreferrer"><span class="platform-mark platform-google" aria-hidden="true">G</span><span><strong>Rate us on Google</strong><small>Share your experience</small></span></a>
-      <a class="review-platform" href="https://www.yelp.com/search?find_desc=4+Dry+Out&amp;find_loc=Rising+Sun%2C+IN" target="_blank" rel="noopener noreferrer"><span class="platform-mark platform-yelp" aria-hidden="true">Yelp</span><span><strong>Find us on Yelp</strong><small>Search for our listing</small></span></a>
-    </div>
-  </div>
-</section>
-<section class="section contact-section" id="contact" aria-labelledby="contact-title">
-  <div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Contact 4 Dry Out</p><h2 id="contact-title">Let’s get to work.</h2></div><p>Reach out by form, text or email. For an immediate emergency, call us directly.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">Contact 4 Dry Out</p><${standalone ? 'h1' : 'h2'} id="contact-title">${standalone ? 'Contact 4 Dry Out.' : 'Let’s get to work.'}</${standalone ? 'h1' : 'h2'}></div><p>Reach out by form, text or email. For an immediate emergency, call us directly.</p></div>
     <div class="request-grid" id="request">
       <div class="request-main">
         <div class="request-head"><h3>Tell us what you need</h3><p>Choose a service and your preferred contact method.</p></div>
@@ -149,6 +155,4 @@ export function home() {
       </aside>
     </div>
   </div>
-</section>`,
-  });
-}
+</section>`; }

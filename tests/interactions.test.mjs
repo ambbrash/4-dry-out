@@ -29,11 +29,12 @@ class Element {
   querySelector() { return this.button; }
   querySelectorAll() { return []; }
   replaceChildren(...children) { this.children = children; }
+  hasAttribute(name) { return name === 'data-home-hero'; }
   setAttribute(name,value) { this[name]=value; }
   focus() { this.focused=true; }
   removeAttribute(name) { if(name==='data-status') delete this.dataset.status; }
 }
-function setup() {
+function setup(search = "") {
   const ids=['coverage-form','coverage-zip','coverage-result','coverage-contact','request-zip','request-service','request-form','reply-method','request-email','request-phone','email-field','phone-field','request-status','inspection-form','inspection-name','inspection-zip','inspection-service','request-name','site-header','utility'];
   const elements=Object.fromEntries(ids.map(id=>[id,new Element()]));
   elements['reply-method'].value='email';
@@ -44,9 +45,9 @@ function setup() {
     querySelectorAll:selector=>selector==='[data-service]'?[service]:[],
     createElement:()=>new Element(),
   };
-  const window={FOUR_DRY_OUT_COVERAGE:coverage,scrollY:0,events:{},addEventListener(n,h){this.events[n]=h;}};
+  const window={location:{search},FOUR_DRY_OUT_COVERAGE:coverage,scrollY:0,events:{},addEventListener(n,h){this.events[n]=h;}};
   elements.utility.offsetHeight=48;
-  runInNewContext(code,{document,window});
+  runInNewContext(code,{document,window,URLSearchParams});
   return {elements,service,window};
 }
 test('coverage form returns three truthful outcomes and passes ZIP to the request',()=>{
@@ -121,4 +122,10 @@ test('header changes from transparent overlay to solid sticky state after scroll
   assert.equal(e['site-header'].classList.contains('is-stuck'),true);
   window.scrollY=0;window.events.scroll();
   assert.equal(e['site-header'].classList.contains('is-stuck'),false);
+});
+
+test('contact page accepts only known service selections in its URL',()=>{
+  assert.equal(setup('?service=Equipment%20rental').elements['request-service'].value,'Equipment rental');
+  assert.equal(setup('?service=Disinfection').elements['request-service'].value,'Disinfection');
+  assert.equal(setup('?service=unexpected').elements['request-service'].value,'');
 });

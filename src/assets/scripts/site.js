@@ -5,7 +5,7 @@
   // The homepage navigation overlays the hero, then gains a solid background once sticky.
   const header = document.querySelector('.site-header');
   const utility = document.querySelector('.utility');
-  if (header && utility && typeof window.addEventListener === 'function') {
+  if (header && utility && header.hasAttribute('data-home-hero') && typeof window.addEventListener === 'function') {
     const updateHeader = () => header.classList.toggle('is-stuck', window.scrollY >= utility.offsetHeight);
     header.classList.add('is-overlay');
     updateHeader();
@@ -55,6 +55,11 @@
   }
 
   const requestService = document.querySelector('#request-service');
+  if (requestService && window.location && typeof URLSearchParams !== 'undefined') {
+    const selected = new URLSearchParams(window.location.search).get('service');
+    const allowed = ['Water extraction', 'Structural drying', 'Disinfection', 'Equipment rental', 'Not sure'];
+    if (allowed.includes(selected)) requestService.value = selected;
+  }
   document.querySelectorAll('[data-service]').forEach((link) => {
     link.addEventListener('click', () => {
       if (requestService) requestService.value = link.dataset.service;
