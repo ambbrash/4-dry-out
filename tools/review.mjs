@@ -15,7 +15,7 @@ async function replaceAsync(str, regex, replacement) {
 let html=await load('index.html');
 html=html.replace(/(<form id="request-form" class="request-form") action="[^"]+" method="post"/,'$1 data-preview-only="true"')
   .replace('Send message</button>','Preview message</button>')
-  .replace('Your message will be sent to 4 Dry Out. <a href="/privacy/">Privacy</a>','Offline preview only. No message is sent.');
+  .replace('You may be asked to verify that you’re human before your message is sent. <a href="/privacy/">Privacy</a>','Offline preview only. No message is sent.');
 let css=await load('assets/styles/site.css');
 css=await replaceAsync(css,/url\("\.\.\/fonts\/([^"]+)"\)/g,async m=>'url("'+await data('assets/fonts/'+m[1],'font/woff')+'")');
 css=await replaceAsync(css,/url\("\.\.\/images\/([^"]+)"\)/g,async m=>'url("'+await data('assets/images/'+m[1],'image/webp')+'")');

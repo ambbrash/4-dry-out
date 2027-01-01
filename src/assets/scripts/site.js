@@ -108,40 +108,34 @@
     updateReply();
     const submitButton = requestForm.querySelector('button[type=submit]');
     let sending = false;
+    const label = submitButton.textContent;
+    const restoreSubmission = () => {
+      sending = false;
+      submitButton.disabled = false;
+      submitButton.textContent = label;
+      requestForm.removeAttribute('aria-busy');
+      requestStatus.textContent = '';
+    };
     requestForm.addEventListener('input', () => { if (!sending) requestStatus.textContent = ''; });
-    requestForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (sending) return;
+    requestForm.addEventListener('submit', (event) => {
       if (requestForm.dataset.previewOnly === 'true') {
+        event.preventDefault();
         requestStatus.textContent = 'Preview validated. No message was sent.';
         return;
       }
+      if (sending) {
+        event.preventDefault();
+        return;
+      }
+      // Allow the native POST: Formspree handles its hosted CAPTCHA and confirmation.
       sending = true;
       submitButton.disabled = true;
       requestForm.setAttribute('aria-busy', 'true');
-      const label = submitButton.textContent;
       submitButton.textContent = 'Sending…';
-      requestStatus.textContent = 'Sending your message…';
-      try {
-        const response = await fetch(requestForm.action, {
-          method: 'POST',
-          body: new FormData(requestForm),
-          headers: { Accept: 'application/json' },
-          credentials: 'omit',
-        });
-        if (!response.ok) throw new Error('Submission failed');
-        requestForm.reset();
-        updateReply();
-        requestStatus.textContent = 'Message sent. We’ll be in touch as soon as possible.';
-      } catch {
-        requestStatus.textContent = 'We couldn’t send your message. Please try again or text or email us directly.';
-      } finally {
-        sending = false;
-        submitButton.disabled = false;
-        submitButton.textContent = label;
-        requestForm.removeAttribute('aria-busy');
-      }
+      requestStatus.textContent = 'Opening secure verification…';
     });
+    // Returning from the provider using Back must restore the original button.
+    window.addEventListener('pageshow', restoreSubmission);
     submitButton.disabled = false;
   }
 

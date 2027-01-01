@@ -134,34 +134,16 @@ test('contact page accepts only known service selections in its URL',()=>{
   assert.equal(setup('?service=unexpected').elements['request-service'].value,'');
 });
 
-test('live contact sends one POST, reports acceptance and resets only after success', async()=>{
-  let calls=0, resolve;
-  const {elements:e}=setup('',(url,options)=>{
-    calls++;
-    assert.equal(url,'https://formspree.io/f/mgayqdla');
-    assert.equal(options.method,'POST');
-    assert.equal(options.headers.Accept,'application/json');
-    assert.equal(options.body.form,e['request-form']);
-    return new Promise(r=>{resolve=r;});
-  },false);
+test('live contact allows native POST, blocks duplicate submissions and restores on back navigation',()=>{
+  const {elements:e,window}=setup('',async()=>{throw new Error('Unexpected AJAX')},false);
   const form=e['request-form'];
-  const first=form.fire('submit');
+  assert.equal(form.fire('submit').prevented,false);
   assert.equal(form.button.disabled,true);
-  form.fire('submit');
-  assert.equal(calls,1);
-  resolve({ok:true});
-  await first.completion;
+  assert.match(e['request-status'].textContent,/secure verification/);
+  assert.equal(form.fire('submit').prevented,true);
+  window.events.pageshow();
   assert.equal(form.button.disabled,false);
-  assert.equal(form.resetCalled,true);
-  assert.match(e['request-status'].textContent,/Message sent/);
-});
-test('live contact preserves form details after provider rejection or network failure',async()=>{
-  for(const send of [async()=>({ok:false}),async()=>{throw new Error('offline');}]){
-    const {elements:e}=setup('',send,false);
-    const form=e['request-form'];
-    await form.fire('submit').completion;
-    assert.equal(form.resetCalled,undefined);
-    assert.equal(form.button.disabled,false);
-    assert.match(e['request-status'].textContent,/couldn’t send/);
-  }
+  assert.equal(e['request-status'].textContent,'');
+  assert.equal(form.resetCalled,undefined);
+  assert.equal(form.fire('submit').prevented,false);
 });

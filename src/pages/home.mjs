@@ -141,7 +141,7 @@ export function contactSection({standalone=false}={}) { return `<section class="
           <div class="field" id="email-field"><label for="request-email">Email address</label><input id="request-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
           <div class="field" id="phone-field" hidden><label for="request-phone">Phone number</label><input id="request-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" disabled></div>
           <div class="field full"><label for="request-details">Tell us what happened <span>(optional)</span></label><textarea id="request-details" name="details" rows="3" maxlength="1000" placeholder="Briefly describe the damage or rental needs"></textarea></div>
-          <div class="full request-submit"><button class="button button-orange" type="submit" disabled>Send message</button><p class="preview-note">Your message will be sent to 4 Dry Out. <a href="/privacy/">Privacy</a></p><p id="request-status" class="form-status" role="status" aria-live="polite"></p></div>
+          <div class="full request-submit"><button class="button button-orange" type="submit" disabled>Send message</button><p class="preview-note">You may be asked to verify that you’re human before your message is sent. <a href="/privacy/">Privacy</a></p><p id="request-status" class="form-status" role="status" aria-live="polite"></p></div>
           <noscript><p>Use the direct contact options to get in touch.</p></noscript>
         </form>
       </div>
