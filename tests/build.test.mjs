@@ -111,6 +111,8 @@ test('contact section uses a navy background and contrasting light form',async()
   assert.match(css,/\.testimonials-section\{background:var\(--paper\);color:var\(--ink\)\}/);
   assert.match(css,/\.hero h1 span\{color:var\(--logo-orange\)\}/);
   assert.doesNotMatch(css,/\.site-header\{[^}]*border-bottom/);
-  assert.match(html,/Get help now/);
+  assert.equal((html.match(/Get Help Now/g)||[]).length,2);
+  assert.ok(css.includes(".contact-section .section-heading,.request-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,2.3rem)}"));
+  assert.ok(css.includes(".contact-section .section-heading>p{max-width:none}"));
   assert.match(html,/Check rental availability/);
 });
