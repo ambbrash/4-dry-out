@@ -6,7 +6,7 @@ import { layout, escapeHtml } from '../layouts/site.mjs';
 export const services = [
   { id: 'extraction', path: '/services/water-extraction/', title: 'Water extraction', description: 'Remove standing water from your property so the drying process can begin.', detail: 'Leaks, flooding and unwanted water', icon: 'water', action: 'Get water removal' },
   { id: 'drying', path: '/services/structural-drying/', title: 'Structural drying', description: 'Address moisture left behind in affected building materials after water removal.', detail: 'Professional drying of affected materials', icon: 'air', action: 'Get drying help' },
-  { id: 'disinfection', path: '/services/disinfection/', title: 'Disinfection', description: 'Disinfection is available alongside water damage mitigation or as a standalone service.', detail: 'Standalone or coordinated with drying', icon: 'clean', action: 'Explore disinfection' },
+  { id: 'disinfection', path: '/services/disinfection/', title: 'Disinfection', description: 'Standalone surface disinfection, including COVID-19-related requests, or coordinated with water mitigation.', detail: 'Additional property service', icon: 'clean', action: 'Explore disinfection' },
 ];
 
 // Simple CSS marks are purely decorative; service names are always text.
@@ -25,7 +25,7 @@ export function home() {
     <div class="hero-copy">
       <p class="eyebrow">Water damage restoration · Greater Cincinnati</p>
       <h1 id="hero-title">Water damage.<br><span>Handled.</span></h1>
-      <p class="hero-intro">Independent water extraction, structural drying and disinfection specialists. Here when you need us, day or night.</p>
+      <p class="hero-intro">Independent water extraction and structural drying specialists. Here when you need us, day or night.</p>
       <div class="hero-actions">
         <a href="#inspection" class="button button-orange">Get an inspection</a>
         <a href="/equipment-rental/" class="button button-light-outline">Explore equipment rental</a>
@@ -55,7 +55,7 @@ export function home() {
 </section>
 <section class="section services-section" id="services" aria-labelledby="services-title">
   <div class="container">
-    <div class="section-heading"><div><p class="eyebrow">Professional services</p><h2 id="services-title">We don’t try to do it all.</h2></div><p>We focus on water damage mitigation and disinfection. One company. One coordinated response.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">Professional services</p><h2 id="services-title">We don’t try<br>to do it all.</h2></div><p>Water extraction and structural drying are our specialty. We also offer standalone disinfection.</p></div>
     <div class="service-grid">${serviceMarkup}</div>
     <div class="service-bottom"><p>Not sure what you need? Tell us what happened and we’ll help determine the next step.</p><a href="#request" class="button button-navy" data-service="Not sure">Get an assessment</a></div>
   </div>
@@ -77,7 +77,7 @@ export function home() {
 <section class="section about" id="about" aria-labelledby="about-title">
   <div class="container about-grid">
     <figure class="about-photo"><img src="assets/images/drying-equipment.webp" width="508" height="337" loading="lazy" alt="Blue air movers positioned on a wet floor inside a residential property"><figcaption>Professional drying equipment · illustrative reference image</figcaption></figure>
-    <div class="about-copy"><p class="eyebrow">About 4 Dry Out</p><h2 id="about-title">Local expertise.<br>Clear expectations.</h2><p>Based in Southeastern Indiana, we serve homeowners throughout the Greater Cincinnati Tri-State area. Our focus is water extraction, structural drying and disinfection — not a long list of unrelated services.</p><ul class="about-points"><li>Free estimates</li><li>Clear, itemized pricing</li><li>No off-hours surcharge</li></ul><a href="/about/" class="button button-outline">About our team</a></div>
+    <div class="about-copy"><p class="eyebrow">About 4 Dry Out</p><h2 id="about-title">Local expertise.<br>Clear expectations.</h2><p>Based in Southeastern Indiana, we serve homeowners throughout the Greater Cincinnati Tri-State area. Our specialty is water extraction and structural drying, with disinfection available as a separate or coordinated service.</p><ul class="about-points"><li>Free estimates</li><li>Clear, itemized pricing</li><li>No off-hours surcharge</li></ul><a href="/about/" class="button button-outline">About our team</a></div>
   </div>
 </section>
 ${coverageSection()}

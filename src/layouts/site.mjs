@@ -60,10 +60,10 @@ export function layout({ title, description, path = "/", content }) {
       <div><a class="brand footer-brand" href="/" aria-label="4 Dry Out home"><img src="${prefix}assets/images/logo.webp" width="520" height="183" loading="lazy" alt="4 Dry Out — Emergency Property Damage Experts"></a>
         <p>Independent water damage specialists based in ${b.base}. Serving the ${b.region} area.</p>
       </div>
-      <div><h2>Explore</h2><nav aria-label="Footer navigation">${navigation(path)}<a href="/contact-us/#coverage">Check service area</a><a href="/services/water-extraction/">Water extraction</a><a href="/services/structural-drying/">Structural drying</a><a href="/services/disinfection/">Disinfection</a><a href="/privacy/">Privacy</a></nav></div>
+      <div><h2>Explore</h2><nav aria-label="Footer navigation">${navigation(path)}<a href="/contact-us/#coverage">Check service area</a><a href="/services/water-extraction/">Water extraction</a><a href="/services/structural-drying/">Structural drying</a><a href="/services/disinfection/">Disinfection</a></nav></div>
       <div><h2>Connect</h2><a href="mailto:${b.email}">${b.email}</a><a href="sms:${b.phone}">Send a text</a><a href="tel:${b.phone}">Emergency: ${b.phoneDisplay}</a></div>
     </div>
-    <div class="container footer-bottom"><span>© ${new Date().getUTCFullYear()} ${b.legalName}</span><span>Design preview · Not yet launched.</span></div>
+    <div class="container footer-bottom"><span>© ${new Date().getUTCFullYear()} ${b.legalName}</span><span>Design preview · Not yet launched. <a href="/privacy/">Privacy</a></span></div>
   </footer>
 </body>
 </html>`;
