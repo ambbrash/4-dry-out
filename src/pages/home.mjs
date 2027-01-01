@@ -150,7 +150,7 @@ export function contactSection({standalone=false}={}) { return `<section class="
         <div class="contact-links">
           <a href="sms:${b.phone}" class="contact-method"><strong>Text us</strong><span>${b.phoneDisplay}</span></a>
           <a href="mailto:${b.email}" class="contact-method"><strong>Email us</strong><span>${b.email}</span></a>
-          <div class="contact-method unavailable"><strong>Live chat</strong><span>Pending setup</span></div>
+          ${b.chatUrl ? `<a class="contact-method" href="${escapeHtml(b.chatUrl)}"><strong>Live chat</strong><span>Start a conversation</span></a>` : ''}
         </div>
         <div class="urgent-box"><p class="eyebrow">Immediate emergency?</p><p>Call for urgent water damage assistance.</p><a class="button button-orange" href="tel:${b.phone}">Call ${b.phoneDisplay}</a></div>
       </aside>

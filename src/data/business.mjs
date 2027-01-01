@@ -9,6 +9,8 @@ export const business = Object.freeze({
   phoneDisplay: '(812) 512-4960',
   email: 'info@4dryout.com',
   since: 2011,
+  certification: 'IICRC certified',
+  affiliation: 'Angi Pro',
   formEndpoint: 'https://formspree.io/f/mgayqdla', // Owner-provided public submission endpoint.
   chatUrl: null, // Sprint 3: confirm provider and staffed availability.
 });

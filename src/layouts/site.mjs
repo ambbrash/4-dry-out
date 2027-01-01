@@ -7,7 +7,7 @@ export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (characte
 const links = [
   ['Services', '/services/'], ['Equipment Rental', '/equipment-rental/'], ['About', '/about/'], ['Contact', '/contact-us/'],
 ];
-const navigation = path => links.map(([label, href]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`).join('');
+const navigation = path => links.map(([label, href]) => `<a href="${href}"${(path === href || (href === '/services/' && path.startsWith('/services/'))) ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`).join('');
 
 export function layout({ title, description, path = "/", content }) {
   const prefix = "../".repeat(path.split("/").filter(Boolean).length - (path.endsWith("/") ? 0 : 1));

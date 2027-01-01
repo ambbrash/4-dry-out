@@ -164,3 +164,22 @@ test('all ten preview routes have unique metadata, working navigation, anchors a
   for(const id of ['request-form','coverage-form','coverage-contact']) assert.ok(contact.includes('id="'+id+'"'));
   assert.match(rendered.get('/services/disinfection/'),/service=Disinfection#request/);
 });
+
+test('expanded pages show approved facts, selected professional rates and no unavailable rental or chat',async()=>{
+ const service=await read('dist/services/index.html');
+ const rental=await read('dist/equipment-rental/index.html');
+ const about=await read('dist/about/index.html');
+ const contact=await read('dist/contact-us/index.html');
+ for(const amount of ['$0.43','$50.00','$0.22']) assert.ok(service.includes(amount));
+ assert.match(service,/individual line-item rates, not total project prices/);
+ assert.match(service,/No after-hours surcharge/);
+ assert.match(about,/IICRC certified/);
+ assert.match(about,/Angi Pro/);
+ assert.match(rental,/Air movers/);
+ assert.match(rental,/Dehumidifiers/);
+ assert.match(rental,/Pricing and availability on request/);
+ assert.doesNotMatch(rental,/floor mats|hardwood drying|\$\d/i);
+ assert.doesNotMatch(contact,/Pending setup|Live chat/);
+ assert.match(contact,/What happens after you contact us/);
+ assert.match(contact,/action="https:\/\/formspree\.io\/f\/mgayqdla" method="post"/);
+});
