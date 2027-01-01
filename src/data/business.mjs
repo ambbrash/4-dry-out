@@ -9,6 +9,6 @@ export const business = Object.freeze({
   phoneDisplay: '(812) 512-4960',
   email: 'info@4dryout.com',
   since: 2011,
-  formEndpoint: null, // Sprint 3: verify Formspree endpoint and delivery.
+  formEndpoint: 'https://formspree.io/f/mgayqdla', // Owner-provided public submission endpoint.
   chatUrl: null, // Sprint 3: confirm provider and staffed availability.
 });

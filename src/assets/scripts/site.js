@@ -1,6 +1,6 @@
 'use strict';
 
-// All coverage checks are local; no address, ZIP, or request details leave the page.
+// Coverage checks are local. Only the final contact form sends information to Formspree.
 (() => {
   // The homepage navigation overlays the hero, then gains a solid background once sticky.
   const header = document.querySelector('.site-header');
@@ -106,13 +106,43 @@
     };
     replyMethod.addEventListener('change', updateReply);
     updateReply();
-    requestForm.addEventListener('input', () => { requestStatus.textContent = ''; });
-    requestForm.addEventListener('submit', (event) => {
+    const submitButton = requestForm.querySelector('button[type=submit]');
+    let sending = false;
+    requestForm.addEventListener('input', () => { if (!sending) requestStatus.textContent = ''; });
+    requestForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      // Deliberately no network request, local storage, or fake success.
-      requestStatus.textContent = 'Preview validated. No message was sent.';
+      if (sending) return;
+      if (requestForm.dataset.previewOnly === 'true') {
+        requestStatus.textContent = 'Preview validated. No message was sent.';
+        return;
+      }
+      sending = true;
+      submitButton.disabled = true;
+      requestForm.setAttribute('aria-busy', 'true');
+      const label = submitButton.textContent;
+      submitButton.textContent = 'Sending…';
+      requestStatus.textContent = 'Sending your message…';
+      try {
+        const response = await fetch(requestForm.action, {
+          method: 'POST',
+          body: new FormData(requestForm),
+          headers: { Accept: 'application/json' },
+          credentials: 'omit',
+        });
+        if (!response.ok) throw new Error('Submission failed');
+        requestForm.reset();
+        updateReply();
+        requestStatus.textContent = 'Message sent. We’ll be in touch as soon as possible.';
+      } catch {
+        requestStatus.textContent = 'We couldn’t send your message. Please try again or text or email us directly.';
+      } finally {
+        sending = false;
+        submitButton.disabled = false;
+        submitButton.textContent = label;
+        requestForm.removeAttribute('aria-busy');
+      }
     });
-    requestForm.querySelector('button[type=submit]').disabled = false;
+    submitButton.disabled = false;
   }
 
   const menu = document.querySelector('.mobile-nav');

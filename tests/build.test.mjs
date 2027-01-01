@@ -9,10 +9,12 @@ execFileSync(process.execPath,['src/build.mjs'],{cwd:root});
 const read = (path) => readFile(resolve(root,path),'utf8');
 const html = await read('dist/index.html');
 
-test('preview is blocked from indexing and no live form endpoint exists',async()=>{
+test('preview is blocked from indexing; only contact form submits to Formspree',async()=>{
  assert.match(html, /name="robots" content="noindex,nofollow"/);
  assert.match(await read('dist/robots.txt'), /Disallow: \//);
- assert.equal(/<form[^>]+action=/.test(html),false);
+ assert.deepEqual([...html.matchAll(/<form[^>]+action="([^"]+)"/g)].map(m=>m[1]),["https://formspree.io/f/mgayqdla"]);
+ assert.match(html,/<form id="request-form"[^>]+method="post"/);
+ assert.match(html,/name="_gotcha"/);
  assert.equal((html.match(/type="submit" disabled/g)||[]).length,3);
 });
 test('one H1, title, description and landmarks',()=>{
@@ -140,7 +142,7 @@ test('all ten preview routes have unique metadata, working navigation, anchors a
     assert.ok(page.includes('rel="canonical" href="https://4dryout.com'+path+'"'),path);
     assert.ok(!titles.has(title)); titles.add(title);
     assert.ok(!descriptions.has(description)); descriptions.add(description);
-    assert.doesNotMatch(page,/<form[^>]+action=/);
+    assert.deepEqual([...page.matchAll(/<form[^>]+action="([^"]+)"/g)].map(m=>m[1]),["/","/contact-us/"].includes(path)?["https://formspree.io/f/mgayqdla"]:[]);
   }
   assert.equal(rendered.size,10);
   for(const [path,page] of rendered){

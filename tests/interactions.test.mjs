@@ -23,7 +23,7 @@ class Element {
   addEventListener(name, handler) { this.events[name] = handler; }
   fire(name, extras={}) {
     const event={prevented:false,preventDefault(){this.prevented=true;},...extras};
-    this.events[name]?.(event);
+    event.completion=this.events[name]?.(event);
     return event;
   }
   querySelector() { return this.button; }
@@ -34,7 +34,7 @@ class Element {
   focus() { this.focused=true; }
   removeAttribute(name) { if(name==='data-status') delete this.dataset.status; }
 }
-function setup(search = "") {
+function setup(search = "", fetchImpl = async () => {throw Error("Unexpected request");}, previewOnly = true) {
   const ids=['coverage-form','coverage-zip','coverage-result','coverage-contact','request-zip','request-service','request-form','reply-method','request-email','request-phone','email-field','phone-field','request-status','inspection-form','inspection-name','inspection-zip','inspection-service','request-name','site-header','utility'];
   const elements=Object.fromEntries(ids.map(id=>[id,new Element()]));
   elements['reply-method'].value='email';
@@ -47,7 +47,11 @@ function setup(search = "") {
   };
   const window={location:{search},FOUR_DRY_OUT_COVERAGE:coverage,scrollY:0,events:{},addEventListener(n,h){this.events[n]=h;}};
   elements.utility.offsetHeight=48;
-  runInNewContext(code,{document,window,URLSearchParams});
+  const form=elements["request-form"];
+  form.dataset.previewOnly=String(previewOnly);
+  form.action="https://formspree.io/f/mgayqdla";
+  form.reset=()=>{form.resetCalled=true;elements["reply-method"].value="email";};
+  runInNewContext(code,{document,window,URLSearchParams,fetch:fetchImpl,FormData:class {constructor(el){this.form=el;}}});
   return {elements,service,window};
 }
 test('coverage form returns three truthful outcomes and passes ZIP to the request',()=>{
@@ -128,4 +132,36 @@ test('contact page accepts only known service selections in its URL',()=>{
   assert.equal(setup('?service=Equipment%20rental').elements['request-service'].value,'Equipment rental');
   assert.equal(setup('?service=Disinfection').elements['request-service'].value,'Disinfection');
   assert.equal(setup('?service=unexpected').elements['request-service'].value,'');
+});
+
+test('live contact sends one POST, reports acceptance and resets only after success', async()=>{
+  let calls=0, resolve;
+  const {elements:e}=setup('',(url,options)=>{
+    calls++;
+    assert.equal(url,'https://formspree.io/f/mgayqdla');
+    assert.equal(options.method,'POST');
+    assert.equal(options.headers.Accept,'application/json');
+    assert.equal(options.body.form,e['request-form']);
+    return new Promise(r=>{resolve=r;});
+  },false);
+  const form=e['request-form'];
+  const first=form.fire('submit');
+  assert.equal(form.button.disabled,true);
+  form.fire('submit');
+  assert.equal(calls,1);
+  resolve({ok:true});
+  await first.completion;
+  assert.equal(form.button.disabled,false);
+  assert.equal(form.resetCalled,true);
+  assert.match(e['request-status'].textContent,/Message sent/);
+});
+test('live contact preserves form details after provider rejection or network failure',async()=>{
+  for(const send of [async()=>({ok:false}),async()=>{throw new Error('offline');}]){
+    const {elements:e}=setup('',send,false);
+    const form=e['request-form'];
+    await form.fire('submit').completion;
+    assert.equal(form.resetCalled,undefined);
+    assert.equal(form.button.disabled,false);
+    assert.match(e['request-status'].textContent,/couldn’t send/);
+  }
 });

@@ -63,7 +63,7 @@ export function layout({ title, description, path = "/", content }) {
       <div><h2>Explore</h2><nav aria-label="Footer navigation">${navigation(path)}<a href="/contact-us/#coverage">Check service area</a><a href="/services/water-extraction/">Water extraction</a><a href="/services/structural-drying/">Structural drying</a><a href="/services/disinfection/">Disinfection</a><a href="/privacy/">Privacy</a></nav></div>
       <div><h2>Connect</h2><a href="mailto:${b.email}">${b.email}</a><a href="sms:${b.phone}">Send a text</a><a href="tel:${b.phone}">Emergency: ${b.phoneDisplay}</a></div>
     </div>
-    <div class="container footer-bottom"><span>© ${new Date().getUTCFullYear()} ${b.legalName}</span><span>Design preview · Contact form not connected.</span></div>
+    <div class="container footer-bottom"><span>© ${new Date().getUTCFullYear()} ${b.legalName}</span><span>Design preview · Not yet launched.</span></div>
   </footer>
 </body>
 </html>`;

@@ -132,7 +132,8 @@ export function contactSection({standalone=false}={}) { return `<section class="
     <div class="request-grid" id="request">
       <div class="request-main">
         <div class="request-head"><h3>Tell us what you need</h3><p>Choose a service and your preferred contact method.</p></div>
-        <form id="request-form" class="request-form">
+        <form id="request-form" class="request-form" action="${b.formEndpoint}" method="post">
+          <div hidden><label>Leave this field empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
           <div class="field"><label for="request-name">Full name</label><input id="request-name" name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></div>
           <div class="field"><label for="request-zip">Property ZIP code</label><input id="request-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required placeholder="ZIP code"></div>
           <div class="field full"><label for="request-service">How can we help?</label><select id="request-service" name="service" required><option value="">Choose a service</option>${[...services.map(s => s.title), 'Equipment rental', 'Not sure'].map(s => `<option>${escapeHtml(s)}</option>`).join('')}</select></div>
@@ -140,7 +141,7 @@ export function contactSection({standalone=false}={}) { return `<section class="
           <div class="field" id="email-field"><label for="request-email">Email address</label><input id="request-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
           <div class="field" id="phone-field" hidden><label for="request-phone">Phone number</label><input id="request-phone" name="phone" type="tel" autocomplete="tel" placeholder="Your phone number" disabled></div>
           <div class="field full"><label for="request-details">Tell us what happened <span>(optional)</span></label><textarea id="request-details" name="details" rows="3" maxlength="1000" placeholder="Briefly describe the damage or rental needs"></textarea></div>
-          <div class="full request-submit"><button class="button button-orange" type="submit" disabled>Preview message</button><p class="preview-note">Development preview only. Use fictional information; no message is sent.</p><p id="request-status" class="form-status" role="status" aria-live="polite"></p></div>
+          <div class="full request-submit"><button class="button button-orange" type="submit" disabled>Send message</button><p class="preview-note">Your message will be sent to 4 Dry Out. <a href="/privacy/">Privacy</a></p><p id="request-status" class="form-status" role="status" aria-live="polite"></p></div>
           <noscript><p>Use the direct contact options to get in touch.</p></noscript>
         </form>
       </div>

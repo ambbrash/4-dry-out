@@ -28,4 +28,4 @@ for (const [key, html] of Object.entries(outputs)) {
 }
 await writeFile(resolve(dist, 'assets/scripts/coverage-data.js'), 'window.FOUR_DRY_OUT_COVERAGE = Object.freeze(' + JSON.stringify(coverage) + ');\n');
 await writeFile(resolve(dist, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
-console.log('Built development-only static website to dist/ (noindex, forms not connected).');
+console.log('Built development-only static website to dist/ (noindex, Formspree contact enabled).');
