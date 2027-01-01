@@ -116,3 +116,13 @@ test('contact section uses a navy background and contrasting light form',async()
   assert.ok(css.includes(".contact-section .section-heading>p{max-width:none}"));
   assert.match(html,/Check rental availability/);
 });
+
+
+test('all form fields have non-shifting hover and keyboard focus feedback',async()=>{
+  const css=await read('src/assets/styles/site.css');
+  assert.ok(css.includes('@media(hover:hover)'));
+  assert.ok(css.includes(':is(input,select,textarea):not(:disabled):hover'));
+  assert.ok(css.includes(':is(input,select,textarea):not(:disabled):focus'));
+  assert.ok(css.includes('.inspection-card:hover,.request-main:hover'));
+  assert.ok(css.includes('input:focus-visible,select:focus-visible,textarea:focus-visible'));
+});
